@@ -1,0 +1,10 @@
+{
+  "name": "button-destructive",
+  "title": "Button Destructive",
+  "description": "Destructive variant with icon-only pair.",
+  "dependencies": ["button", "card"],
+  "files": [
+    "src/demo/button/destructive.blood",
+    "src/demo/helpers.blood"
+  ]
+}

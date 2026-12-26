@@ -1,0 +1,10 @@
+{
+  "name": "accordion-multiple",
+  "title": "Accordion Multiple",
+  "description": "Bordered container allowing multiple open items plus a disabled row.",
+  "dependencies": ["accordion", "button", "card"],
+  "files": [
+    "src/demo/accordion/multiple.blood",
+    "src/demo/helpers.blood"
+  ]
+}

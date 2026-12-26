@@ -1,0 +1,10 @@
+{
+  "name": "button",
+  "title": "Button",
+  "description": "Themed button with variants, sizes, and icons.",
+  "dependencies": ["icon"],
+  "files": [
+    "src/components/button/button.blood",
+    "src/components/button/styles.blood"
+  ]
+}

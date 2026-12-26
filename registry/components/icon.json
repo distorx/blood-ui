@@ -1,0 +1,10 @@
+{
+  "name": "icon",
+  "title": "Icon",
+  "description": "24x24 Lucide vector stroke icon set.",
+  "dependencies": [],
+  "files": [
+    "src/components/icon/icon.blood",
+    "src/components/icon/styles.blood"
+  ]
+}

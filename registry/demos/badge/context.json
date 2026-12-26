@@ -1,0 +1,10 @@
+{
+  "name": "badge-context",
+  "title": "Badge Context",
+  "description": "Badges used in context next to helper copy.",
+  "dependencies": ["badge", "button", "card"],
+  "files": [
+    "src/demo/badge/context.blood",
+    "src/demo/helpers.blood"
+  ]
+}

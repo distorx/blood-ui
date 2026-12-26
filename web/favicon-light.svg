@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="156 144 748 748" width="1024" height="1024" role="img" aria-label="BloodUI logo (light)">
+  <defs>
+    <mask id="drop-knockout-light">
+      <rect width="1024" height="1024" fill="#fff"/>
+      <g transform="translate(446 504) scale(1.36) translate(-512 -513)">
+        <path d="M 494.75 307.37 A 20.0 20.0 0 0 1 529.25 307.37 L 648.24 509.99 A 158.0 158.0 0 1 1 375.76 509.99 Z"
+              fill="#000" stroke="#000" stroke-width="46" stroke-linejoin="round"/>
+      </g>
+    </mask>
+  </defs>
+
+  <!-- Stacked UI component cards with knockout gap -->
+  <g mask="url(#drop-knockout-light)">
+    <!-- Back tilted card -->
+    <g transform="translate(572 538) rotate(13)">
+      <rect x="-200" y="-235" width="400" height="470" rx="58" fill="#e4e4e7" stroke="#d4d4d8" stroke-width="18"/>
+      <rect x="-120" y="-155" width="180" height="26" rx="13" fill="#d4d4d8"/>
+      <rect x="-120" y="-102" width="110" height="20" rx="10" fill="#e4e4e7"/>
+    </g>
+    <!-- Front dark zinc UI card for high contrast on light surfaces -->
+    <g transform="translate(548 516) rotate(6)">
+      <rect x="-192" y="-228" width="384" height="456" rx="56" fill="#18181b"/>
+      <rect x="34" y="-164" width="96" height="30" rx="15" fill="#fafafa"/>
+      <rect x="34" y="-110" width="96" height="18" rx="9" fill="#52525b"/>
+      <rect x="34" y="-70" width="68" height="18" rx="9" fill="#3f3f46"/>
+    </g>
+  </g>
+
+  <!-- Official blood-lang.org drop -->
+  <g transform="translate(446 504) scale(1.36) translate(-512 -513)">
+    <path d="M 494.75 307.37 A 20.0 20.0 0 0 1 529.25 307.37 L 648.24 509.99 A 158.0 158.0 0 1 1 375.76 509.99 Z"
+          fill="#dc1f3a"/>
+    <path d="M 548 564 L 606 506" stroke="#fafafa" stroke-width="19" stroke-linecap="round" opacity="0.92"/>
+    <path d="M 578 618 L 622 574" stroke="#fafafa" stroke-width="19" stroke-linecap="round" opacity="0.5"/>
+  </g>
+</svg>

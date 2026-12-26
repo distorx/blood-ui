@@ -1,0 +1,10 @@
+{
+  "name": "button-default",
+  "title": "Button Default",
+  "description": "Default variant with leading icon and icon-only button.",
+  "dependencies": ["button", "card"],
+  "files": [
+    "src/demo/button/default.blood",
+    "src/demo/helpers.blood"
+  ]
+}

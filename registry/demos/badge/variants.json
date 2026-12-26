@@ -1,0 +1,10 @@
+{
+  "name": "badge-variants",
+  "title": "Badge Variants",
+  "description": "All four Badge variants.",
+  "dependencies": ["badge", "button", "card"],
+  "files": [
+    "src/demo/badge/variants.blood",
+    "src/demo/helpers.blood"
+  ]
+}

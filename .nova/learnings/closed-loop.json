@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 4,
+  "records": [],
+  "closures": [
+    {
+      "schemaVersion": 4,
+      "id": "closure-51f34a5160bf68b94d58bcec",
+      "correlation": {
+        "turnId": "sha256:95804b579c1ce55896cd8be9100bb7945af7411a8a16a83986a60cf2ec7d052b"
+      },
+      "episode": {
+        "improvementExposures": [
+          {
+            "schemaVersion": 1,
+            "requestFingerprint": "7c740a52aca90b6edcc715d8bd0bf2aeb03b6be6010379606c2a182506f2076b",
+            "experimentId": null,
+            "arm": "ordinary",
+            "interventionId": null,
+            "guidanceDigest": null,
+            "runtimeRevision": null,
+            "modelFingerprint": "495a09eb2ce44f44be5a5c2199db4d7cf171503ff2f35cffd6ff690a59d279cd",
+            "configurationDigest": "6d02961f4b9909ae516007cb14d67732d59e301da33ac8a7e4e6d2d3766ae6ed",
+            "promptDigest": "17f475454b61df8fd6d4b27dd57d41963b34bff4d2ec88fc6e556852afe5f93d",
+            "memoryDigest": "8aabe887266bd47f88e12ec492e5ce015dbd5d865580e5b76164cc432d781ea2",
+            "learningIds": [],
+            "isolated": false
+          }
+        ],
+        "schemaVersion": 4,
+        "task": {
+          "kind": "sdk_request",
+          "fingerprint": "sha256:6d0a85c042ef88956d73d0fb7935192e8f1a2f937d090483312f13604e9698c7"
+        },
+        "outcome": {
+          "status": "failure",
+          "independentlyVerified": false
+        },
+        "tools": {
+          "attempted": 0,
+          "succeeded": 0,
+          "failed": 0,
+          "policyDenied": 0,
+          "names": []
+        },
+        "failureLabels": [
+          "unexpected_failure"
+        ],
+        "verification": {
+          "available": false,
+          "passed": false
+        },
+        "correction": {
+          "required": true,
+          "kind": "unexpected_failure"
+        },
+        "evidence": {
+          "count": 1,
+          "kinds": [
+            "session"
+          ],
+          "fingerprints": [
+            "sha256:9d87a57225f869df0155ee0e7214c6af886388d31345ab1fa2286e1fb91cfe12"
+          ]
+        },
+        "provenance": {
+          "source": "acp",
+          "links": [
+            {
+              "kind": "session",
+              "fingerprint": "sha256:9d87a57225f869df0155ee0e7214c6af886388d31345ab1fa2286e1fb91cfe12"
+            }
+          ]
+        },
+        "review": {
+          "required": false,
+          "state": "observed"
+        },
+        "correlation": {
+          "turnId": "sha256:95804b579c1ce55896cd8be9100bb7945af7411a8a16a83986a60cf2ec7d052b",
+          "closureId": "closure-51f34a5160bf68b94d58bcec"
+        }
+      },
+      "feedback": {
+        "status": "missing"
+      },
+      "closedAt": "2026-12-26T12:17:19.500Z",
+      "candidateIds": []
+    }
+  ],
+  "writtenAt": "2026-12-26T12:17:19.517Z"
+}

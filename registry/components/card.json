@@ -1,0 +1,10 @@
+{
+  "name": "card",
+  "title": "Card",
+  "description": "Bordered container with header and content.",
+  "dependencies": [],
+  "files": [
+    "src/components/card/card.blood",
+    "src/components/card/styles.blood"
+  ]
+}

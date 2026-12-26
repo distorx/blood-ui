@@ -1,0 +1,10 @@
+{
+  "name": "button-sizes",
+  "title": "Button Sizes",
+  "description": "Small, Medium, and Large sizes.",
+  "dependencies": ["button", "card"],
+  "files": [
+    "src/demo/button/sizes.blood",
+    "src/demo/helpers.blood"
+  ]
+}

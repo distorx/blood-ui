@@ -1,0 +1,10 @@
+{
+  "name": "sheet-default",
+  "title": "Sheet Default",
+  "description": "Slide-over drawer triggered from a button with header, details, and footer.",
+  "dependencies": ["badge", "button", "card", "sheet"],
+  "files": [
+    "src/demo/sheet/default.blood",
+    "src/demo/helpers.blood"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "button-ghost",
+  "title": "Button Ghost",
+  "description": "Ghost variant.",
+  "dependencies": ["button", "card"],
+  "files": [
+    "src/demo/button/ghost.blood",
+    "src/demo/helpers.blood"
+  ]
+}

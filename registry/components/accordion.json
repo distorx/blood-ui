@@ -1,0 +1,12 @@
+{
+  "name": "accordion",
+  "title": "Accordion",
+  "description": "Collapsible sections built on headless primitives.",
+  "dependencies": ["divider", "icon"],
+  "files": [
+    "src/components/accordion/accordion.blood",
+    "src/components/accordion/styles.blood",
+    "src/primitives/accordion/accordion.blood",
+    "src/primitives/accordion/state.blood"
+  ]
+}

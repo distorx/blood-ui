@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1136 280" width="1136" height="280" role="img" aria-label="BloodUI logo lockup">
+  <defs>
+    <!-- Subtle ink texture inspired by blood-lang.org -->
+    <filter id="blood-ink" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025 0.035" numOctaves="2" seed="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <!-- True-transparency knockout for the Layered Drop mark -->
+    <mask id="lockup-knockout">
+      <rect x="0" y="0" width="1024" height="1024" fill="#fff"/>
+      <g transform="translate(446 504) scale(1.36) translate(-512 -513)">
+        <path d="M 494.75 307.37 A 20.0 20.0 0 0 1 529.25 307.37 L 648.24 509.99 A 158.0 158.0 0 1 1 375.76 509.99 Z"
+              fill="#000" stroke="#000" stroke-width="46" stroke-linejoin="round"/>
+      </g>
+    </mask>
+  </defs>
+
+  <!-- Layered Drop mark (scaled from tight 172,160,716,716 bounds to ~248px tall) -->
+  <g transform="translate(26 16) scale(0.352) translate(-172 -160)">
+    <g mask="url(#lockup-knockout)">
+      <g transform="translate(572 538) rotate(13)">
+        <rect x="-200" y="-235" width="400" height="470" rx="58" fill="#27272a" stroke="#52525b" stroke-width="18"/>
+        <rect x="-120" y="-155" width="180" height="26" rx="13" fill="#52525b"/>
+        <rect x="-120" y="-102" width="110" height="20" rx="10" fill="#3f3f46"/>
+      </g>
+      <g transform="translate(548 516) rotate(6)">
+        <rect x="-192" y="-228" width="384" height="456" rx="56" fill="#fafafa" stroke="#d4d4d8" stroke-width="10"/>
+        <rect x="34" y="-164" width="96" height="30" rx="15" fill="#18181b"/>
+        <rect x="34" y="-110" width="96" height="18" rx="9" fill="#a1a1aa"/>
+        <rect x="34" y="-70" width="68" height="18" rx="9" fill="#d4d4d8"/>
+      </g>
+    </g>
+    <g transform="translate(446 504) scale(1.36) translate(-512 -513)">
+      <path d="M 494.75 307.37 A 20.0 20.0 0 0 1 529.25 307.37 L 648.24 509.99 A 158.0 158.0 0 1 1 375.76 509.99 Z"
+            fill="#dc1f3a"/>
+      <path d="M 548 564 L 606 506" stroke="#fafafa" stroke-width="19" stroke-linecap="round" opacity="0.92"/>
+      <path d="M 578 618 L 622 574" stroke="#fafafa" stroke-width="19" stroke-linecap="round" opacity="0.5"/>
+    </g>
+  </g>
+
+  <!-- BLOOD Wordmark matching blood-lang.org -->
+  <text x="292" y="218"
+        font-family="'Anton', 'Impact', 'Arial Narrow Bold', sans-serif"
+        font-size="226"
+        font-weight="900"
+        letter-spacing="4"
+        fill="#dc1f3a"
+        filter="url(#blood-ink)">BLOOD</text>
+
+  <!-- Signature blood-lang.org stamp pill for UI -->
+  <g transform="translate(894 52) rotate(-1.5)">
+    <rect width="196" height="164" rx="14" fill="#dc1f3a" filter="url(#blood-ink)"/>
+    <text x="98" y="119"
+          text-anchor="middle"
+          font-family="'OpenMono Kinky', 'IBM Plex Mono', 'DejaVu Sans Mono', ui-monospace, monospace"
+          font-size="104"
+          font-weight="800"
+          letter-spacing="6"
+          fill="#09090b">UI</text>
+  </g>
+</svg>

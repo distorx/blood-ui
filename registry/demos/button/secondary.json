@@ -1,0 +1,10 @@
+{
+  "name": "button-secondary",
+  "title": "Button Secondary",
+  "description": "Secondary variant.",
+  "dependencies": ["button", "card"],
+  "files": [
+    "src/demo/button/secondary.blood",
+    "src/demo/helpers.blood"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "toast-variants",
+  "title": "Toast Variants",
+  "description": "Default, Success, and Destructive toast variants.",
+  "dependencies": ["button", "card", "toast"],
+  "files": [
+    "src/demo/toast/variants.blood",
+    "src/demo/helpers.blood"
+  ]
+}

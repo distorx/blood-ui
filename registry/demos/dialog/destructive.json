@@ -1,0 +1,10 @@
+{
+  "name": "dialog-destructive",
+  "title": "Dialog Destructive",
+  "description": "Alert-style destructive confirmation ignoring outside clicks.",
+  "dependencies": ["button", "card", "dialog"],
+  "files": [
+    "src/demo/dialog/destructive.blood",
+    "src/demo/helpers.blood"
+  ]
+}

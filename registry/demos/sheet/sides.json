@@ -1,0 +1,10 @@
+{
+  "name": "sheet-sides",
+  "title": "Sheet Sides",
+  "description": "Open a slide-over sheet from any edge (left, right, top, bottom).",
+  "dependencies": ["button", "card", "sheet"],
+  "files": [
+    "src/demo/sheet/sides.blood",
+    "src/demo/helpers.blood"
+  ]
+}

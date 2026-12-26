@@ -1,0 +1,784 @@
+/// Component palette and headless render tests.
+namespace blood_ui.components_tests
+
+test "button palettes map variants to theme tokens" {
+    let light = blood_ui.styles.theme.tokens(blood_ui.styles.theme.Mode.Light)
+    let dark = blood_ui.styles.theme.tokens(blood_ui.styles.theme.Mode.Dark)
+
+    let primary = blood_ui.components.button.palette(blood_ui.components.button.ButtonVariant.Default, light)
+    assert primary.bg == light.primary && primary.fg == light.primary_foreground
+    assert primary.border_w == 0.0
+    assert primary.hover_bg != primary.bg && primary.pressed_bg != primary.bg
+    assert primary.hover_bg != primary.pressed_bg
+
+    let primary_dark = blood_ui.components.button.palette(blood_ui.components.button.ButtonVariant.Default, dark)
+    assert primary_dark.bg == dark.primary && primary_dark.fg == dark.primary_foreground
+    assert primary_dark.bg != primary.bg
+
+    let secondary = blood_ui.components.button.palette(blood_ui.components.button.ButtonVariant.Secondary, light)
+    assert secondary.bg == light.secondary && secondary.fg == light.secondary_foreground
+    assert secondary.border_w == 0.0
+
+    let outline = blood_ui.components.button.palette(blood_ui.components.button.ButtonVariant.Outline, light)
+    assert outline.bg.a == 0.0 && outline.fg == light.foreground
+    assert outline.border == light.border && outline.border_w == 1.0
+    assert outline.hover_bg == light.accent
+
+    let ghost = blood_ui.components.button.palette(blood_ui.components.button.ButtonVariant.Ghost, dark)
+    assert ghost.bg.a == 0.0 && ghost.fg == dark.foreground
+    assert ghost.border_w == 0.0 && ghost.hover_bg == dark.accent
+
+    let destructive = blood_ui.components.button.palette(blood_ui.components.button.ButtonVariant.Destructive, dark)
+    assert destructive.bg == dark.destructive && destructive.fg == dark.destructive_foreground
+    assert destructive.hover_bg != destructive.bg && destructive.pressed_bg != destructive.hover_bg
+}
+
+test "badge palettes and pill metrics match the shadcn-style spec" {
+    let light = blood_ui.styles.theme.tokens(blood_ui.styles.theme.Mode.Light)
+    let dark = blood_ui.styles.theme.tokens(blood_ui.styles.theme.Mode.Dark)
+    assert blood_ui.components.badge.PAD_X == 10.0
+    assert blood_ui.components.badge.PAD_Y == 2.0
+    assert blood_ui.components.badge.RADIUS == 999.0
+
+    let def = blood_ui.components.badge.palette(blood_ui.components.badge.BadgeVariant.Default, dark)
+    assert def.bg == dark.primary && def.fg == dark.primary_foreground && def.border_w == 0.0
+    let sec = blood_ui.components.badge.palette(blood_ui.components.badge.BadgeVariant.Secondary, light)
+    assert sec.bg == light.secondary && sec.fg == light.secondary_foreground
+    let outline = blood_ui.components.badge.palette(blood_ui.components.badge.BadgeVariant.Outline, light)
+    assert outline.bg.a == 0.0 && outline.border == light.border && outline.border_w == 1.0
+    let bad = blood_ui.components.badge.palette(blood_ui.components.badge.BadgeVariant.Destructive, light)
+    assert bad.bg == light.destructive && bad.fg == light.destructive_foreground
+}
+
+test "card and switch geometry constants stay in the designed range" {
+    assert blood_ui.components.card.CARD_GAP >= 12.0 && blood_ui.components.card.CARD_GAP <= 16.0
+    assert blood_ui.components.card.CARD_CONTENT_GAP >= 12.0 && blood_ui.components.card.CARD_CONTENT_GAP <= 16.0
+    assert blood_ui.components.card.CARD_HEADER_GAP >= 0.0
+    assert blood_ui.components.card.CARD_RADIUS > 0.0
+    assert blood_ui.components.switch.ROW_HEIGHT == 42.0
+    assert blood_ui.components.switch.DESCRIPTION_INSET_LEFT == 16.0
+}
+
+@derive(Copy, Eq)
+enum TestMsg { Click, Toggle }
+
+@derive(Copy)
+struct Demo {
+    checked: bool = false
+    clicks: u64 = 0
+}
+
+priv fn demo_draw(s: Demo, mut v: ui.View<TestMsg>) {
+    let theme = blood_ui.styles.theme.tokens(blood_ui.styles.theme.Mode.Light)
+    let root = v.style(ui.Style {
+        bg: .Some(theme.background)
+        pad: ui.Insets.all(20.0)
+    })
+    v.col("root", ui.Box { style: root, w: .Fill, h: .Fill, gap: 12.0 }, |mut v| {
+        blood_ui.components.button.button(
+            mut v,
+            "primary",
+            "Save",
+            blood_ui.components.button.ButtonProps {},
+            theme,
+            TestMsg.Click,
+        )
+        blood_ui.components.button.button(
+            mut v,
+            "blocked",
+            "Disabled",
+            blood_ui.components.button.ButtonProps { disabled: true },
+            theme,
+            TestMsg.Click,
+        )
+        blood_ui.components.button.button(
+            mut v,
+            "wide",
+            "Wide",
+            blood_ui.components.button.ButtonProps {
+                variant: .Secondary,
+                size: .Lg,
+                full_width: true,
+            },
+            theme,
+            TestMsg.Click,
+        )
+        blood_ui.components.badge.badge(
+            mut v,
+            "pill",
+            "Beta",
+            blood_ui.components.badge.BadgeVariant.Default,
+            theme,
+        )
+        blood_ui.components.badge.badge(
+            mut v,
+            "outline_pill",
+            "Outline",
+            blood_ui.components.badge.BadgeVariant.Outline,
+            theme,
+        )
+        blood_ui.components.card.card(mut v, "card", theme, |mut v| {
+            blood_ui.components.card.card_header(mut v, "header", "Title", "Subtitle", theme)
+            blood_ui.components.card.card_content(mut v, "content", theme, |mut v| {
+                blood_ui.components.divider.divider(mut v, "rule", theme)
+                blood_ui.components.switch.switch_row(
+                    mut v,
+                    "notify",
+                    "Notify me",
+                    "Optional description",
+                    s.checked,
+                    theme,
+                    TestMsg.Toggle,
+                )
+                blood_ui.components.switch.switch_row(
+                    mut v,
+                    "quiet",
+                    "Quiet row",
+                    "",
+                    false,
+                    theme,
+                    TestMsg.Toggle,
+                )
+            })
+        })
+    })
+}
+
+priv fn demo_on(mut s: Demo, move msg: TestMsg, move cmds: ui.Cmds<TestMsg>) -> ui.Cmds<TestMsg> {
+    match msg {
+        TestMsg.Click => s.clicks += 1u64
+        TestMsg.Toggle => s.checked = !s.checked
+    }
+    move cmds
+}
+
+test "components render headlessly and route button and switch messages" {
+    let app = Demo {}
+    let w = ui.Scene.open<TestMsg>(64, 420.0, 620.0)
+    let sh = ui.Window.headless(.Light)
+    let text = ui.OutlineText {}
+    let _ = w.step_with(app, mut sh, text, demo_draw)
+    assert sh.core.fb.quads.len() > 0u64
+    assert sh.core.fb.runs.len() > 0u64
+
+    let button_id = ui.key("root").child("primary")
+    let .Some(button) = w.a11y.node(button_id) else { assert false; return }
+    assert button.role is .Button
+    assert button.label_len == 4u32
+    assert (button.flags & ui.DISABLED) == 0u8
+
+    let switch_id = ui.key("root").child("card").child("content").child("notify").child("control").child("action")
+    let .Some(sw) = w.a11y.node(switch_id) else { assert false; return }
+    assert sw.role is .Switch
+    assert (sw.flags & ui.CHECKED) == 0u8
+
+    // Disabled button and fill-width button render without crashing or routing.
+    let blocked = ui.key("root").child("blocked")
+    w.input_with(mut app, .Activate { id: blocked }, demo_draw, demo_on)
+    assert app.clicks == 0u64
+
+    w.input_with(mut app, .Activate { id: button_id }, demo_draw, demo_on)
+    assert app.clicks == 1u64
+
+    w.input_with(mut app, .Activate { id: switch_id }, demo_draw, demo_on)
+    assert app.checked
+    let _ = w.step_with(app, mut sh, text, demo_draw)
+    let .Some(sw_on) = w.a11y.node(switch_id) else { assert false; return }
+    assert (sw_on.flags & ui.CHECKED) != 0u8
+}
+
+priv fn icon_demo_draw(s: Demo, mut v: ui.View<TestMsg>) {
+    let _ = s
+    let theme = blood_ui.styles.theme.tokens(blood_ui.styles.theme.Mode.Light)
+    v.col("root", ui.Box { w: .Fill, h: .Fill, gap: 8.0 }, |mut v| {
+        blood_ui.components.icon.icon(mut v, "star", .Star, 24.0, theme.foreground)
+        blood_ui.components.button.icon_button(
+            mut v,
+            "icon_btn",
+            "Toggle theme",
+            .Moon,
+            blood_ui.components.button.ButtonProps { variant: .Ghost },
+            theme,
+            TestMsg.Click,
+        )
+        blood_ui.components.button.button_with_icon(
+            mut v,
+            "with_icon",
+            "Continue",
+            .ArrowRight,
+            true,
+            blood_ui.components.button.ButtonProps {},
+            theme,
+            TestMsg.Click,
+        )
+    })
+}
+
+test "lucide icon emits vector strokes and icon buttons route clicks" {
+    let app = Demo {}
+    let w = ui.Scene.open<TestMsg>(64, 320.0, 240.0)
+    let sh = ui.Window.headless(.Light)
+    let text = ui.OutlineText {}
+    let _ = w.step_with(app, mut sh, text, icon_demo_draw)
+    assert sh.core.fb.strokes.len() > 0u64
+
+    let icon_btn_id = ui.key("root").child("icon_btn").child("action")
+    let .Some(ib) = w.a11y.node(icon_btn_id) else { assert false; return }
+    assert ib.role is .Button
+    w.input_with(mut app, .Activate { id: icon_btn_id }, icon_demo_draw, demo_on)
+    assert app.clicks == 1u64
+
+    let with_icon_id = ui.key("root").child("with_icon").child("action")
+    let .Some(wi) = w.a11y.node(with_icon_id) else { assert false; return }
+    assert wi.role is .Button
+    w.input_with(mut app, .Activate { id: with_icon_id }, icon_demo_draw, demo_on)
+    assert app.clicks == 2u64
+}
+
+test "accordion primitive manages single, multiple, non-collapsible, and disabled transitions" {
+    let single = blood_ui.primitives.accordion.with_open(
+        blood_ui.primitives.accordion.single(3u64, false),
+        0u64,
+    )
+    assert blood_ui.primitives.accordion.is_open(single, 0u64)
+    assert blood_ui.primitives.accordion.open_count(single) == 1u64
+    // Non-collapsible keeps the last open item expanded.
+    assert !blood_ui.primitives.accordion.close(mut single, 0u64)
+    assert blood_ui.primitives.accordion.is_open(single, 0u64)
+    // Single mode switches open item cleanly.
+    assert blood_ui.primitives.accordion.toggle(mut single, 1u64)
+    assert !blood_ui.primitives.accordion.is_open(single, 0u64)
+    assert blood_ui.primitives.accordion.is_open(single, 1u64)
+    // expand_all is a no-op in single mode.
+    assert !blood_ui.primitives.accordion.expand_all(mut single)
+
+    let multi = blood_ui.primitives.accordion.multiple(3u64, true)
+    assert blood_ui.primitives.accordion.open(mut multi, 0u64)
+    assert !blood_ui.primitives.accordion.toggle_enabled(mut multi, 2u64, true)
+    assert !blood_ui.primitives.accordion.is_open(multi, 2u64)
+    assert blood_ui.primitives.accordion.expand_all(mut multi)
+    assert blood_ui.primitives.accordion.open_count(multi) == 3u64
+    assert !blood_ui.primitives.accordion.expand_all(mut multi)
+    assert blood_ui.primitives.accordion.collapse_all(mut multi)
+    assert blood_ui.primitives.accordion.open_count(multi) == 0u64
+
+    let open_flags = blood_ui.primitives.accordion.a11y_flags(
+        blood_ui.primitives.accordion.ItemState { expanded: true, disabled: false },
+    )
+    assert (open_flags & ui.EXPANDED) != 0u8
+    assert (open_flags & ui.DISABLED) == 0u8
+    let disabled_flags = blood_ui.primitives.accordion.a11y_flags(
+        blood_ui.primitives.accordion.ItemState { expanded: false, disabled: true },
+    )
+    assert (disabled_flags & ui.DISABLED) != 0u8
+    assert (disabled_flags & ui.EXPANDED) == 0u8
+}
+
+test "accordion palettes map variants to theme tokens" {
+    let light = blood_ui.styles.theme.tokens(.Light)
+    let dark = blood_ui.styles.theme.tokens(.Dark)
+
+    let def = blood_ui.components.accordion.palette(.Default, light)
+    assert def.bg.a == 0.0 && def.fg == light.foreground && def.border == light.border && def.border_w == 0.0
+    assert def.hover_bg.a == 0.0 && def.pressed_bg.a == 0.0
+
+    let bordered = blood_ui.components.accordion.palette(.Bordered, dark)
+    assert bordered.bg == dark.card && bordered.fg == dark.card_foreground
+    assert bordered.border == dark.border && bordered.border_w == 1.0
+    assert bordered.hover_bg.a == 0.0 && bordered.pressed_bg.a == 0.0
+    assert blood_ui.components.accordion.TRIGGER_HEIGHT == 44.0
+    assert blood_ui.components.icon.name(.ChevronDown) == "chevron-down"
+    assert blood_ui.components.icon.name(.ChevronUp) == "chevron-up"
+}
+
+@derive(Copy, Eq)
+enum AccordionTestMsg { Toggle(u64) }
+
+@derive(Copy)
+struct AccordionDemo {
+    state: ui.kit.AccordionState = ui.kit.AccordionState { mask: 1u64, count: 3u64, mode: .Single, collapsible: true }
+}
+
+priv fn accordion_demo_draw(s: AccordionDemo, mut v: ui.View<AccordionTestMsg>) {
+    let theme = blood_ui.styles.theme.tokens(.Light)
+    v.col("root", ui.Box { w: .Fill, h: .Fill }, |mut v| {
+        blood_ui.components.accordion.accordion(
+            mut v,
+            "faq",
+            blood_ui.components.accordion.AccordionProps { variant: .Default },
+            theme,
+            |mut v| {
+                blood_ui.components.accordion.accordion_section(
+                    mut v,
+                    "item_0",
+                    "First",
+                    0u64,
+                    s.state,
+                    blood_ui.components.accordion.AccordionItemProps {},
+                    theme,
+                    AccordionTestMsg.Toggle(0u64),
+                    |mut v| {
+                        blood_ui.components.accordion.accordion_text(mut v, "copy", "Body 0", theme)
+                    },
+                )
+                blood_ui.components.accordion.accordion_section(
+                    mut v,
+                    "item_1",
+                    "Second",
+                    1u64,
+                    s.state,
+                    blood_ui.components.accordion.AccordionItemProps {},
+                    theme,
+                    AccordionTestMsg.Toggle(1u64),
+                    |mut v| {
+                        blood_ui.components.accordion.accordion_text(mut v, "copy", "Body 1", theme)
+                    },
+                )
+                blood_ui.components.accordion.accordion_section(
+                    mut v,
+                    "item_2",
+                    "Locked",
+                    2u64,
+                    s.state,
+                    blood_ui.components.accordion.AccordionItemProps { disabled: true, show_divider: false },
+                    theme,
+                    AccordionTestMsg.Toggle(2u64),
+                    |mut v| {
+                        blood_ui.components.accordion.accordion_text(mut v, "copy", "Body 2", theme)
+                    },
+                )
+            },
+        )
+    })
+}
+
+priv fn accordion_demo_on(
+    mut s: AccordionDemo,
+    move msg: AccordionTestMsg,
+    move cmds: ui.Cmds<AccordionTestMsg>,
+) -> ui.Cmds<AccordionTestMsg> {
+    match msg {
+        AccordionTestMsg.Toggle(ix) => {
+            let _ = blood_ui.primitives.accordion.toggle_enabled(mut s.state, ix, ix == 2u64)
+        }
+    }
+    move cmds
+}
+
+test "accordion renders headlessly, sets a11y flags, and routes toggles" {
+    let app = AccordionDemo {}
+    let w = ui.Scene.open<AccordionTestMsg>(64, 420.0, 420.0)
+    let sh = ui.Window.headless(.Light)
+    let text = ui.OutlineText {}
+    let _ = w.step_with(app, mut sh, text, accordion_demo_draw)
+    assert sh.core.fb.quads.len() > 0u64
+    assert sh.core.fb.strokes.len() > 0u64
+
+    let item0_id = ui.key("root").child("faq").child("item_0").child("trigger").child("action")
+    let item1_id = ui.key("root").child("faq").child("item_1").child("trigger").child("action")
+    let item2_id = ui.key("root").child("faq").child("item_2").child("trigger").child("action")
+
+    let .Some(item0) = w.a11y.node(item0_id) else { assert false; return }
+    assert item0.role is .Button
+    assert (item0.flags & ui.EXPANDED) != 0u8
+
+    let .Some(item1) = w.a11y.node(item1_id) else { assert false; return }
+    assert item1.role is .Button
+    assert (item1.flags & ui.EXPANDED) == 0u8
+
+    let .Some(item2) = w.a11y.node(item2_id) else { assert false; return }
+    assert (item2.flags & ui.DISABLED) != 0u8
+
+    // Clicking disabled item does not change state.
+    w.input_with(mut app, .Activate { id: item2_id }, accordion_demo_draw, accordion_demo_on)
+    assert blood_ui.primitives.accordion.is_open(app.state, 0u64)
+    assert !blood_ui.primitives.accordion.is_open(app.state, 2u64)
+
+    // Clicking item 1 expands it and collapses item 0 (Single mode).
+    w.input_with(mut app, .Activate { id: item1_id }, accordion_demo_draw, accordion_demo_on)
+    assert !blood_ui.primitives.accordion.is_open(app.state, 0u64)
+    assert blood_ui.primitives.accordion.is_open(app.state, 1u64)
+    let _ = w.step_with(app, mut sh, text, accordion_demo_draw)
+    let .Some(item0_after) = w.a11y.node(item0_id) else { assert false; return }
+    let .Some(item1_after) = w.a11y.node(item1_id) else { assert false; return }
+    assert (item0_after.flags & ui.EXPANDED) == 0u8
+    assert (item1_after.flags & ui.EXPANDED) != 0u8
+}
+
+test "accordion smoothly animates height and opacity linearly across frames" {
+    assert blood_ui.primitives.accordion.OPEN_DURATION_S == 0.24
+    assert blood_ui.primitives.accordion.CLOSE_DURATION_S == 0.20
+    assert !blood_ui.primitives.accordion.is_mounted(0.0)
+    assert blood_ui.primitives.accordion.is_mounted(0.25)
+    assert !blood_ui.primitives.accordion.is_settled_open(0.5)
+    assert blood_ui.primitives.accordion.is_settled_open(1.0)
+    assert blood_ui.primitives.accordion.content_opacity(0.0) == 0.0
+    assert blood_ui.primitives.accordion.content_opacity(0.5) == 0.5
+    assert blood_ui.primitives.accordion.content_opacity(1.0) == 1.0
+
+    let app = AccordionDemo {}
+    let w = ui.Scene.open<AccordionTestMsg>(64, 420.0, 420.0)
+    w.prefer(.Full)
+    let sh = ui.Window.headless(.Light)
+    let text = ui.OutlineText {}
+
+    let item1_id = ui.key("root").child("faq").child("item_1").child("trigger").child("action")
+
+    // First draw settles immediately at initial state: item 0 open, item 1 & 2 closed.
+    let _ = w.input_with(mut app, .Tick { now_ns: 1_000_000_000u64 }, accordion_demo_draw, accordion_demo_on)
+    let _ = w.step_with(app, mut sh, text, accordion_demo_draw)
+    assert sh.core.fb.runs.len() == 4u64
+    let r2_init = sh.core.fb.runs[2].rect.to_array()
+    let y1_initial = r2_init[1]
+    assert y1_initial > blood_ui.components.accordion.TRIGGER_HEIGHT + 1.0
+
+    // Collapse item 0 (0.20s linear) and expand item 1 (0.24s linear) simultaneously.
+    w.input_with(mut app, .Activate { id: item1_id }, accordion_demo_draw, accordion_demo_on)
+
+    // Sample at +50ms (25% closed) and +100ms (50% closed): equal time steps must move equally.
+    w.input_with(mut app, .Tick { now_ns: 1_050_000_000u64 }, accordion_demo_draw, accordion_demo_on)
+    let _ = w.step_with(app, mut sh, text, accordion_demo_draw)
+    assert sh.core.fb.runs.len() == 5u64
+    let r2_q1 = sh.core.fb.runs[2].rect.to_array()
+    let y1_q1 = r2_q1[1]
+
+    w.input_with(mut app, .Tick { now_ns: 1_100_000_000u64 }, accordion_demo_draw, accordion_demo_on)
+    let _ = w.step_with(app, mut sh, text, accordion_demo_draw)
+    assert sh.core.fb.runs.len() == 5u64
+    let r2_q2 = sh.core.fb.runs[2].rect.to_array()
+    let y1_q2 = r2_q2[1]
+
+    let step_1 = y1_q1 - blood_ui.components.accordion.TRIGGER_HEIGHT - 1.0
+    let step_2 = y1_q2 - blood_ui.components.accordion.TRIGGER_HEIGHT - 1.0
+    // Linear closing: at +50ms (p = 0.75) vs +100ms (p = 0.50), ratio is 3:2 (within floating tolerance).
+    assert step_2 < step_1
+    let expected_half = blood_ui.components.accordion.DEFAULT_CONTENT_HEIGHT * 0.5
+    assert (step_2 - expected_half).abs() < 0.5
+
+    // Settle completely at +300ms (past both 0.20s close and 0.24s open durations).
+    w.input_with(mut app, .Tick { now_ns: 1_300_000_000u64 }, accordion_demo_draw, accordion_demo_on)
+    let _ = w.step_with(app, mut sh, text, accordion_demo_draw)
+    assert sh.core.fb.runs.len() == 4u64
+    let r1_done = sh.core.fb.runs[1].rect.to_array()
+    let r3_done = sh.core.fb.runs[3].rect.to_array()
+    assert r1_done[1] < y1_q2
+    assert r3_done[1] > r1_done[1] + blood_ui.components.accordion.TRIGGER_HEIGHT + 1.0
+}
+
+priv fn accordion_wrap_draw(s: AccordionDemo, mut v: ui.View<AccordionTestMsg>) {
+    let _ = s
+    let theme = blood_ui.styles.theme.tokens(.Light)
+    v.col("root", ui.Box { w: .Fill, h: .Fill }, |mut v| {
+        blood_ui.components.accordion.accordion_text_wrapped(
+            mut v,
+            "copy",
+            "Yes. Triggers expose EXPANDED flags and support click, Enter, and Space.",
+            36u64,
+            theme,
+        )
+    })
+}
+
+test "accordion_text_wrapped breaks long copy across multiple vertical lines" {
+    let app = AccordionDemo {}
+    let w = ui.Scene.open<AccordionTestMsg>(64, 320.0, 200.0)
+    let sh = ui.Window.headless(.Light)
+    let text = ui.OutlineText {}
+    let _ = w.step_with(app, mut sh, text, accordion_wrap_draw)
+    assert sh.core.fb.runs.len() >= 2u64
+    let r0 = sh.core.fb.runs[0].rect.to_array()
+    let r1 = sh.core.fb.runs[1].rect.to_array()
+    assert r1[1] > r0[1]
+}
+
+test "dialog primitive manages open, modal, escape, and outside dismissal transitions" {
+    let dlg = blood_ui.primitives.dialog.closed()
+    assert !blood_ui.primitives.dialog.is_open(dlg)
+    assert !blood_ui.primitives.dialog.should_block_input(dlg)
+    assert !blood_ui.primitives.dialog.close(mut dlg)
+    assert !blood_ui.primitives.dialog.dismiss_escape(mut dlg)
+    assert !blood_ui.primitives.dialog.dismiss_outside(mut dlg)
+
+    assert blood_ui.primitives.dialog.open(mut dlg)
+    assert !blood_ui.primitives.dialog.open(mut dlg)
+    assert blood_ui.primitives.dialog.is_open(dlg)
+    assert blood_ui.primitives.dialog.should_block_input(dlg)
+    assert blood_ui.primitives.dialog.dismiss_escape(mut dlg)
+    assert !blood_ui.primitives.dialog.is_open(dlg)
+
+    assert blood_ui.primitives.dialog.toggle(mut dlg)
+    assert blood_ui.primitives.dialog.dismiss_outside(mut dlg)
+    assert !blood_ui.primitives.dialog.is_open(dlg)
+
+    let alert = blood_ui.primitives.dialog.with_open(
+        blood_ui.primitives.dialog.alert_dialog(),
+        true,
+    )
+    assert blood_ui.primitives.dialog.should_block_input(alert)
+    assert !blood_ui.primitives.dialog.dismiss_outside(mut alert)
+    assert blood_ui.primitives.dialog.is_open(alert)
+    assert blood_ui.primitives.dialog.dismiss_escape(mut alert)
+    assert !blood_ui.primitives.dialog.is_open(alert)
+
+    let non_modal = blood_ui.primitives.dialog.with_open(
+        blood_ui.primitives.dialog.non_modal(),
+        true,
+    )
+    assert blood_ui.primitives.dialog.is_open(non_modal)
+    assert !blood_ui.primitives.dialog.should_block_input(non_modal)
+}
+
+test "dialog palettes and responsive width clamping match tokens" {
+    let light = blood_ui.styles.theme.tokens(.Light)
+    let dark = blood_ui.styles.theme.tokens(.Dark)
+
+    let def = blood_ui.components.dialog.palette(.Default, light)
+    assert def.bg == light.popover && def.fg == light.popover_foreground
+    assert def.border == light.border && def.border_w == 1.0
+    assert def.scrim.a == blood_ui.components.dialog.SCRIM_ALPHA_LIGHT
+
+    let destructive = blood_ui.components.dialog.palette(.Destructive, dark)
+    assert destructive.bg == dark.popover && destructive.border != dark.border
+    assert destructive.scrim.a == blood_ui.components.dialog.SCRIM_ALPHA_DARK
+
+    assert blood_ui.components.dialog.width_for(.Sm, 1024.0) == blood_ui.components.dialog.SM_WIDTH
+    assert blood_ui.components.dialog.width_for(.Md, 1024.0) == blood_ui.components.dialog.DEFAULT_WIDTH
+    assert blood_ui.components.dialog.width_for(.Lg, 1024.0) == blood_ui.components.dialog.LG_WIDTH
+    let narrow = blood_ui.components.dialog.width_for(.Lg, 360.0)
+    assert narrow == 360.0 - blood_ui.components.dialog.COMPACT_MARGIN * 2.0
+}
+
+@derive(Copy, Eq)
+enum DialogTestMsg { Open, Close, BackgroundClick }
+
+@derive(Copy)
+struct DialogDemo {
+    state: blood_ui.primitives.dialog.DialogState = blood_ui.primitives.dialog.DialogState {}
+    bg_clicks: u64 = 0u64
+}
+
+priv fn dialog_demo_draw(s: DialogDemo, mut v: ui.View<DialogTestMsg>) {
+    let theme = blood_ui.styles.theme.tokens(.Light)
+    v.stack("root", ui.Box { w: .Fill, h: .Fill }, |mut v| {
+        v.col("base", ui.Box { w: .Fill, h: .Fill, pad: ui.Insets.all(20.0), gap: 12.0 }, |mut v| {
+            blood_ui.components.dialog.dialog_trigger(
+                mut v,
+                "open_btn",
+                "Open",
+                .Outline,
+                theme,
+                DialogTestMsg.Open,
+            )
+            blood_ui.components.button.button(
+                mut v,
+                "bg_btn",
+                "Behind",
+                blood_ui.components.button.ButtonProps {},
+                theme,
+                DialogTestMsg.BackgroundClick,
+            )
+        })
+        blood_ui.components.dialog.dialog_from_state(
+            mut v,
+            "dlg",
+            s.state,
+            .Default,
+            .Md,
+            true,
+            theme,
+            DialogTestMsg.Close,
+            |mut v| {
+                blood_ui.components.dialog.dialog_header(
+                    mut v,
+                    "header",
+                    "Edit workspace",
+                    "Update your workspace settings. Changes apply immediately across connected views.",
+                    theme,
+                )
+                blood_ui.components.dialog.dialog_footer(mut v, "footer", |mut v| {
+                    blood_ui.components.button.button(
+                        mut v,
+                        "cancel",
+                        "Cancel",
+                        blood_ui.components.button.ButtonProps { variant: .Outline, size: .Sm },
+                        theme,
+                        DialogTestMsg.Close,
+                    )
+                })
+            },
+        )
+    })
+}
+
+priv fn dialog_demo_on(
+    mut s: DialogDemo,
+    move msg: DialogTestMsg,
+    move cmds: ui.Cmds<DialogTestMsg>,
+) -> ui.Cmds<DialogTestMsg> {
+    match msg {
+        DialogTestMsg.Open => { let _ = blood_ui.primitives.dialog.open(mut s.state) }
+        DialogTestMsg.Close => { let _ = blood_ui.primitives.dialog.close(mut s.state) }
+        DialogTestMsg.BackgroundClick => s.bg_clicks += 1u64
+    }
+    move cmds
+}
+
+test "dialog mounts Role.Dialog overlay when open and dismisses via Escape, close button, and backdrop" {
+    let app = DialogDemo {}
+    let w = ui.Scene.open<DialogTestMsg>(96, 800.0, 600.0)
+    let sh = ui.Window.headless(.Light)
+    let text = ui.OutlineText {}
+    let _ = w.step_with(app, mut sh, text, dialog_demo_draw)
+
+    let panel_id = ui.key("root").child("dlg").child("center").child("middle").child("panel")
+    let open_id = ui.key("root").child("base").child("open_btn")
+    let backdrop_id = ui.key("root").child("dlg").child("backdrop")
+    let close_id = ui.key("root").child("dlg").child("center").child("middle").child("panel").child("panel_stack").child("close_row").child("close").child("action")
+
+    // Closed: dialog panel is unmounted.
+    assert w.a11y.node(panel_id) is .None
+
+    // Open via trigger button.
+    w.input_with(mut app, .Activate { id: open_id }, dialog_demo_draw, dialog_demo_on)
+    assert app.state.open
+    let _ = w.step_with(app, mut sh, text, dialog_demo_draw)
+    let .Some(panel) = w.a11y.node(panel_id) else { assert false; return }
+    assert panel.role is .Dialog
+    assert panel.bounds.w > 0.0 && panel.bounds.h > 0.0
+    // Verify screen-space centering via the dialog panel's rendered overlay quad.
+    let .Some(dlg_n) = w.a11y.node(ui.key("root").child("dlg")) else { assert false; return }
+    assert dlg_n.bounds.x == 0.0 && dlg_n.bounds.y == 0.0
+    assert dlg_n.bounds.w == 800.0 && dlg_n.bounds.h == 600.0
+    let found_centered_quad = false
+    for q in sh.core.fb.quads {
+        let r = q.rect.to_array()
+        if (r[2] - 440.0).abs() < 1.0 && (r[3] - panel.bounds.h).abs() < 1.0 {
+            let cx = r[0] + r[2] * 0.5
+            let cy = r[1] + r[3] * 0.5
+            assert (cx - 400.0).abs() < 1.0
+            assert (cy - 300.0).abs() < 1.0
+            found_centered_quad = true
+        }
+    }
+    assert found_centered_quad
+
+    // Dismiss via Escape key.
+    w.input_with(mut app, .Key { key: .Escape, mods: ui.Mods {} }, dialog_demo_draw, dialog_demo_on)
+    assert !app.state.open
+    let _ = w.step_with(app, mut sh, text, dialog_demo_draw)
+    assert w.a11y.node(panel_id) is .None
+
+    // Re-open and dismiss via top-right close button.
+    w.input_with(mut app, .Activate { id: open_id }, dialog_demo_draw, dialog_demo_on)
+    assert app.state.open
+    let _ = w.step_with(app, mut sh, text, dialog_demo_draw)
+    w.input_with(mut app, .Activate { id: close_id }, dialog_demo_draw, dialog_demo_on)
+    assert !app.state.open
+    let _ = w.step_with(app, mut sh, text, dialog_demo_draw)
+
+    // Re-open and dismiss via backdrop click.
+    w.input_with(mut app, .Activate { id: open_id }, dialog_demo_draw, dialog_demo_on)
+    assert app.state.open
+    let _ = w.step_with(app, mut sh, text, dialog_demo_draw)
+    w.input_with(mut app, .Activate { id: backdrop_id }, dialog_demo_draw, dialog_demo_on)
+    assert !app.state.open
+}
+
+@derive(Copy, Eq)
+enum SheetTestMsg { Open, Close }
+
+@derive(Copy)
+struct SheetTestApp {
+    open: bool = false
+}
+
+priv fn sheet_test_draw(s: SheetTestApp, mut v: ui.View<SheetTestMsg>) {
+    let theme = blood_ui.styles.theme.tokens(.Light)
+    v.stack("root", ui.Box { w: .Fill, h: .Fill }, |mut v| {
+        blood_ui.components.button.button(
+            mut v,
+            "open_sheet",
+            "Open sheet",
+            blood_ui.components.button.ButtonProps {},
+            theme,
+            SheetTestMsg.Open,
+        )
+        blood_ui.components.sheet.sheet(
+            mut v,
+            "sheet",
+            blood_ui.components.sheet.SheetProps { open: s.open, side: .Left, width: 280.0 },
+            theme,
+            SheetTestMsg.Close,
+            |mut v| {
+                blood_ui.components.sheet.sheet_header(mut v, "header", "Navigation", "Browse pages.", theme)
+            },
+        )
+    })
+}
+
+priv fn sheet_test_on(mut s: SheetTestApp, move msg: SheetTestMsg, move cmds: ui.Cmds<SheetTestMsg>) -> ui.Cmds<SheetTestMsg> {
+    match msg {
+        SheetTestMsg.Open => s.open = true
+        SheetTestMsg.Close => s.open = false
+    }
+    move cmds
+}
+
+test "sheet palette, clamping, insets, and menu icon" {
+    assert blood_ui.components.icon.name(.Menu) == "menu"
+    let light = blood_ui.styles.theme.tokens(.Light)
+    let dark = blood_ui.styles.theme.tokens(.Dark)
+    let pl = blood_ui.components.sheet.palette(light)
+    let pd = blood_ui.components.sheet.palette(dark)
+    assert pl.bg == light.popover && pl.border == light.border
+    assert pd.scrim.a > pl.scrim.a
+    assert blood_ui.components.sheet.panel_width(300.0, 800.0) == 300.0
+    assert blood_ui.components.sheet.panel_width(300.0, 320.0) == 280.0
+    assert blood_ui.components.sheet.panel_height(280.0, 240.0) == 200.0
+
+    let left_in = blood_ui.components.sheet.position_insets(.Left, 800.0, 600.0, 280.0, 600.0)
+    assert left_in.left == 0.0 && left_in.right == 520.0
+    let right_in = blood_ui.components.sheet.position_insets(.Right, 800.0, 600.0, 280.0, 600.0)
+    assert right_in.left == 520.0 && right_in.right == 0.0
+    let top_in = blood_ui.components.sheet.position_insets(.Top, 800.0, 600.0, 800.0, 240.0)
+    assert top_in.top == 0.0 && top_in.bottom == 360.0
+    let bot_in = blood_ui.components.sheet.position_insets(.Bottom, 800.0, 600.0, 800.0, 240.0)
+    assert bot_in.top == 360.0 && bot_in.bottom == 0.0
+}
+
+test "sheet opens left-anchored dialog overlay and dismisses cleanly" {
+    let app = SheetTestApp {}
+    let w = ui.Scene.open<SheetTestMsg>(64, 800.0, 600.0)
+    let sh = ui.Window.headless(.Light)
+    let text = ui.OutlineText {}
+
+    let _ = w.step_with(app, mut sh, text, sheet_test_draw)
+    let open_id = ui.key("root").child("open_sheet")
+    let panel_id = ui.key("root").child("sheet").child("pos").child("panel").child("content")
+    let close_id = panel_id.child("panel_stack").child("close_row").child("close").child("action")
+    let backdrop_id = ui.key("root").child("sheet").child("backdrop")
+    assert w.a11y.node(panel_id) is .None
+
+    w.input_with(mut app, .Activate { id: open_id }, sheet_test_draw, sheet_test_on)
+    assert app.open
+    let _ = w.step_with(app, mut sh, text, sheet_test_draw)
+    let .Some(panel) = w.a11y.node(panel_id) else { assert false; return }
+    assert panel.role is .Dialog
+    assert panel.bounds.x == 0.0
+    assert (panel.bounds.h - 600.0).abs() < 1.0
+
+    w.input_with(mut app, .Key { key: .Escape, mods: ui.Mods {} }, sheet_test_draw, sheet_test_on)
+    assert !app.open
+    let _ = w.step_with(app, mut sh, text, sheet_test_draw)
+    assert w.a11y.node(panel_id) is .None
+
+    w.input_with(mut app, .Activate { id: open_id }, sheet_test_draw, sheet_test_on)
+    let _ = w.step_with(app, mut sh, text, sheet_test_draw)
+    w.input_with(mut app, .Activate { id: close_id }, sheet_test_draw, sheet_test_on)
+    assert !app.open
+
+    w.input_with(mut app, .Activate { id: open_id }, sheet_test_draw, sheet_test_on)
+    let _ = w.step_with(app, mut sh, text, sheet_test_draw)
+    w.input_with(mut app, .Activate { id: backdrop_id }, sheet_test_draw, sheet_test_on)
+    assert !app.open
+}

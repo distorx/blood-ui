@@ -1,0 +1,13 @@
+{
+  "name": "styles",
+  "title": "Styles",
+  "description": "Semantic theme, spacing, radius, typography, and box style tokens for BloodUI.",
+  "dependencies": [],
+  "files": [
+    "src/styles/theme.blood",
+    "src/styles/spacing.blood",
+    "src/styles/radius.blood",
+    "src/styles/typography.blood",
+    "src/styles/box.blood"
+  ]
+}

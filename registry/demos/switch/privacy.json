@@ -1,0 +1,10 @@
+{
+  "name": "switch-privacy",
+  "title": "Switch Privacy",
+  "description": "Privacy telemetry row.",
+  "dependencies": ["button", "card", "switch"],
+  "files": [
+    "src/demo/switch/privacy.blood",
+    "src/demo/helpers.blood"
+  ]
+}

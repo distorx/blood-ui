@@ -1,0 +1,40 @@
+/// Reusable `ui.Style` constructors shared across component style modules.
+namespace blood_ui.styles.box
+
+/// Text style combining a `ui.Font` and foreground color.
+@inline
+pub fn text(font: ui.Font, color: ui.Color) -> ui.Style {
+    ui.Style {
+        font: font
+        color: .Some(color)
+    }
+}
+
+/// Bordered surface style with background, border, corner radius, and padding.
+@inline
+pub fn surface(
+    bg: ui.Color,
+    border: ui.Color,
+    border_w: f32,
+    radius: f32,
+    corners: ui.CornerShape,
+    pad: ui.Insets,
+) -> ui.Style {
+    ui.Style {
+        bg: .Some(bg)
+        border: .Some(border)
+        border_w: border_w
+        radius: radius
+        corners: corners
+        pad: pad
+    }
+}
+
+/// Sharp hairline rule filled with `color`.
+@inline
+pub fn hairline(color: ui.Color) -> ui.Style {
+    ui.Style {
+        bg: .Some(color)
+        corners: .Sharp
+    }
+}

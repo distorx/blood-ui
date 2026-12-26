@@ -1,0 +1,10 @@
+{
+  "name": "toast-default",
+  "title": "Toast Default",
+  "description": "Trigger a live floating notification.",
+  "dependencies": ["button", "card", "toast"],
+  "files": [
+    "src/demo/toast/default.blood",
+    "src/demo/helpers.blood"
+  ]
+}

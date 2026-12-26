@@ -1,0 +1,10 @@
+{
+  "name": "sheet",
+  "title": "Sheet",
+  "description": "Slide-over drawer anchored to any viewport edge.",
+  "dependencies": ["button", "icon"],
+  "files": [
+    "src/components/sheet/sheet.blood",
+    "src/components/sheet/styles.blood"
+  ]
+}

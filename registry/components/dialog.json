@@ -1,0 +1,12 @@
+{
+  "name": "dialog",
+  "title": "Dialog",
+  "description": "Modal overlay built on headless primitives.",
+  "dependencies": ["button", "icon"],
+  "files": [
+    "src/components/dialog/dialog.blood",
+    "src/components/dialog/styles.blood",
+    "src/primitives/dialog/dialog.blood",
+    "src/primitives/dialog/state.blood"
+  ]
+}

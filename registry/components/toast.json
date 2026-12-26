@@ -1,0 +1,10 @@
+{
+  "name": "toast",
+  "title": "Toast",
+  "description": "Floating notification with status icon and dismiss.",
+  "dependencies": ["button", "icon"],
+  "files": [
+    "src/components/toast/toast.blood",
+    "src/components/toast/styles.blood"
+  ]
+}

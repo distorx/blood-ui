@@ -1,0 +1,10 @@
+{
+  "name": "badge",
+  "title": "Badge",
+  "description": "Compact pill label for statuses and tags.",
+  "dependencies": [],
+  "files": [
+    "src/components/badge/badge.blood",
+    "src/components/badge/styles.blood"
+  ]
+}

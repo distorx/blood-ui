@@ -1,0 +1,1 @@
+{"schemaVersion":1,"policy":{"activation":"review","maxCandidates":5,"maxGenerations":3,"maxCostUsd":10,"maxDurationRatio":1.2,"maxCostRatio":1.2,"ttlHours":168,"rollbackFailureLimit":3},"candidates":[],"activeId":null,"previousId":null,"spentUsd":0,"consumedCorpora":[],"outcomes":[],"events":[]}

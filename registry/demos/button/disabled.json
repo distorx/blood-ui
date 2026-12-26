@@ -1,0 +1,10 @@
+{
+  "name": "button-disabled",
+  "title": "Button Disabled",
+  "description": "Disabled state.",
+  "dependencies": ["button", "card"],
+  "files": [
+    "src/demo/button/disabled.blood",
+    "src/demo/helpers.blood"
+  ]
+}

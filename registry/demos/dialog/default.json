@@ -1,0 +1,10 @@
+{
+  "name": "dialog-default",
+  "title": "Dialog Default",
+  "description": "Modal edit dialog with header, details card, and Escape/backdrop dismissal.",
+  "dependencies": ["badge", "button", "card", "dialog"],
+  "files": [
+    "src/demo/dialog/default.blood",
+    "src/demo/helpers.blood"
+  ]
+}

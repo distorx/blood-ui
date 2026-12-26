@@ -1,0 +1,10 @@
+{
+  "name": "switch",
+  "title": "Switch",
+  "description": "Toggle row with label and optional hint.",
+  "dependencies": [],
+  "files": [
+    "src/components/switch/switch.blood",
+    "src/components/switch/styles.blood"
+  ]
+}

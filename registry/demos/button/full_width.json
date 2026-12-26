@@ -1,0 +1,10 @@
+{
+  "name": "button-full-width",
+  "title": "Button Full Width",
+  "description": "Full-width button with trailing icon.",
+  "dependencies": ["button", "card"],
+  "files": [
+    "src/demo/button/full_width.blood",
+    "src/demo/helpers.blood"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "divider-hairline",
+  "title": "Divider Hairline",
+  "description": "Plain 1pt hairline divider.",
+  "dependencies": ["button", "card", "divider"],
+  "files": [
+    "src/demo/divider/hairline.blood",
+    "src/demo/helpers.blood"
+  ]
+}

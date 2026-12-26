@@ -1,0 +1,10 @@
+{
+  "name": "card-with-action",
+  "title": "Card With Action",
+  "description": "Card with a full-width primary action button.",
+  "dependencies": ["button", "card"],
+  "files": [
+    "src/demo/card/with_action.blood",
+    "src/demo/helpers.blood"
+  ]
+}

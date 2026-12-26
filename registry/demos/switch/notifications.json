@@ -1,0 +1,10 @@
+{
+  "name": "switch-notifications",
+  "title": "Switch Notifications",
+  "description": "Notifications settings rows.",
+  "dependencies": ["button", "card", "switch"],
+  "files": [
+    "src/demo/switch/notifications.blood",
+    "src/demo/helpers.blood"
+  ]
+}

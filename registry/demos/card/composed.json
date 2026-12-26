@@ -1,0 +1,10 @@
+{
+  "name": "card-composed",
+  "title": "Card Composed",
+  "description": "Composed card with header, divider, and badges.",
+  "dependencies": ["badge", "button", "card", "divider"],
+  "files": [
+    "src/demo/card/composed.blood",
+    "src/demo/helpers.blood"
+  ]
+}

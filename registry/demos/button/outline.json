@@ -1,0 +1,10 @@
+{
+  "name": "button-outline",
+  "title": "Button Outline",
+  "description": "Outline variant with icon-only pair.",
+  "dependencies": ["button", "card"],
+  "files": [
+    "src/demo/button/outline.blood",
+    "src/demo/helpers.blood"
+  ]
+}

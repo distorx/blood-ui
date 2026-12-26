@@ -1,0 +1,10 @@
+{
+  "name": "divider-labeled",
+  "title": "Divider Labeled",
+  "description": "Labeled horizontal divider.",
+  "dependencies": ["button", "card", "divider"],
+  "files": [
+    "src/demo/divider/labeled.blood",
+    "src/demo/helpers.blood"
+  ]
+}

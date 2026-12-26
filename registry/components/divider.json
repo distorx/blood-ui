@@ -1,0 +1,10 @@
+{
+  "name": "divider",
+  "title": "Divider",
+  "description": "1pt horizontal rule with optional label.",
+  "dependencies": [],
+  "files": [
+    "src/components/divider/divider.blood",
+    "src/components/divider/styles.blood"
+  ]
+}
