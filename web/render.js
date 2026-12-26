@@ -5,6 +5,9 @@ import {
 
 const decoder = new TextDecoder('utf-8', { ignoreBOM: true })
 
+const RUN_TRIM_CAP = 4
+const RUN_WRAP_HEIGHT_RATIO = 2.2
+
 const SANS = '"Geist",system-ui,sans-serif'
 const MONO = '"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace'
 
@@ -1217,9 +1220,83 @@ export async function renderer(back, fail, overlay = null) {
   return ['Canvas 2D', draw, () => {}]
 }
 
+function wrapRunLines(ink, text, maxW) {
+  if (!text || !(maxW > 0) || typeof ink.measureText !== 'function') return [text]
+  const out = []
+  for (const para of text.split('\n')) {
+    if (ink.measureText(para).width <= maxW) {
+      out.push(para)
+      continue
+    }
+    const paraLines = []
+    let i = 0
+    while (i < para.length && para[i] === ' ') i++
+    let line = i > 0 ? para.slice(0, i) : ''
+    const pushPieces = (pieces, leadSpaces) => {
+      for (let pi = 0; pi < pieces.length; pi++) {
+        const piece = pieces[pi]
+        const sep = pi === 0 && line ? leadSpaces : ''
+        if (line && ink.measureText(line + sep + piece).width <= maxW) {
+          line += sep + piece
+          continue
+        }
+        if (line && line.trim() !== '') {
+          paraLines.push(line)
+          line = ''
+        } else if (line && ink.measureText(line + piece).width > maxW) {
+          line = ''
+        }
+        if (ink.measureText(line + piece).width <= maxW) {
+          line += piece
+          continue
+        }
+        let cur = line
+        line = ''
+        for (const ch of piece) {
+          if (cur && ink.measureText(cur + ch).width > maxW) {
+            paraLines.push(cur)
+            cur = ch
+          } else {
+            cur += ch
+          }
+        }
+        line = cur
+      }
+    }
+    while (i < para.length) {
+      let spEnd = i
+      while (spEnd < para.length && para[spEnd] === ' ') spEnd++
+      const spaces = para.slice(i, spEnd)
+      let wEnd = spEnd
+      while (wEnd < para.length && para[wEnd] !== ' ') wEnd++
+      const word = para.slice(spEnd, wEnd)
+      i = wEnd
+      if (!word) break
+      if (line && ink.measureText(line + spaces + word).width <= maxW) {
+        line += spaces + word
+      } else if (ink.measureText(word).width <= maxW) {
+        if (line && line.trim() !== '') {
+          paraLines.push(line)
+          line = word
+        } else if (line && ink.measureText(line + word).width <= maxW) {
+          line += word
+        } else {
+          line = word
+        }
+      } else {
+        const parts = word.match(/[^/.\-_(:?,&=]+[/.\-_(:?,&=]*/g) || [word]
+        pushPieces(parts, spaces)
+      }
+    }
+    if (line || paraLines.length === 0) paraLines.push(line)
+    for (const pl of paraLines) out.push(pl)
+  }
+  return out
+}
+
 function paintRun(ink, r, scale) {
   if (!hasRunBox(r)) return
-  const { text, face, size, scaleY = 1, align, ink: fill, x, y, w, h, bounds, radii } = r
+  const { text, face, size, scaleY = 1, align, ink: fill, x, y, w, h, bounds, radii, trimCap = false } = r
   ink.save()
   try {
     reset2dPaintState(ink)
@@ -1236,11 +1313,37 @@ function paintRun(ink, r, scale) {
     // Set 'alphabetic' BEFORE measuring so ascent/descent are relative to the baseline we draw on.
     // Weight toward 'x' x-height relative to 'H' cap-height so mixed-case labels sit optically
     // centered beside adjacent icons (pure cap-height places lowercase glyphs ~1px low).
+    const canMeasure = typeof ink.measureText === 'function'
     ink.textBaseline = 'alphabetic'
-    const cap = ink.measureText('H')
-    const xh = ink.measureText('x')
-    const hasCap = Number.isFinite(cap.actualBoundingBoxAscent) && cap.actualBoundingBoxAscent > 0
-    const hasX = Number.isFinite(xh.actualBoundingBoxAscent) && xh.actualBoundingBoxAscent > 0
+    const isWrapped = !trimCap && (text.includes('\n') || h > size * RUN_WRAP_HEIGHT_RATIO)
+    let fitSize = size
+    let lines = isWrapped ? wrapRunLines(ink, text, w) : [text]
+    if (isWrapped && canMeasure && lines.length > 1) {
+      const lineH0 = size * 16 / 13
+      const allocLines = Math.max(1, Math.floor((h + 2) / lineH0))
+      if (lines.length > allocLines) {
+        for (const factor of [0.95, 0.90, 0.86]) {
+          const candSize = size * factor
+          ink.font = (FACES[face] ?? FACES[0]).replace('{s}', String(candSize))
+          const candLines = wrapRunLines(ink, text, w)
+          fitSize = candSize
+          lines = candLines
+          if (candLines.length <= allocLines) break
+        }
+        ink.font = (FACES[face] ?? FACES[0]).replace('{s}', String(fitSize))
+      }
+    } else if (!isWrapped && canMeasure && (face === FACE.mono || face === FACE.tabularMono) && w > 0) {
+      const mw = ink.measureText(text).width
+      if (mw > w + 0.5) {
+        fitSize = size * Math.max(0.85, w / mw)
+        ink.font = (FACES[face] ?? FACES[0]).replace('{s}', String(fitSize))
+      }
+    }
+    const lineH = fitSize * 16 / 13
+    const cap = canMeasure ? ink.measureText('H') : null
+    const xh = canMeasure ? ink.measureText('x') : null
+    const hasCap = !!(cap && Number.isFinite(cap.actualBoundingBoxAscent) && cap.actualBoundingBoxAscent > 0)
+    const hasX = !!(xh && Number.isFinite(xh.actualBoundingBoxAscent) && xh.actualBoundingBoxAscent > 0)
     const capOffset = hasCap
       ? (cap.actualBoundingBoxAscent - (cap.actualBoundingBoxDescent || 0)) / 2
       : 0
@@ -1249,12 +1352,33 @@ function paintRun(ink, r, scale) {
       : capOffset
     const opticalOffset = hasCap ? capOffset * 0.25 + xOffset * 0.75 : 0
     if (!hasCap) ink.textBaseline = 'middle'
-    if (scaleY !== 1) {
-      ink.translate(0, cy)
-      ink.scale(1, scaleY)
-      ink.fillText(text, tx, hasCap ? opticalOffset : 0)
+    if (lines.length <= 1 && !text.includes('\n')) {
+      const single = lines[0] ?? text
+      if (scaleY !== 1) {
+        ink.translate(0, cy)
+        ink.scale(1, scaleY)
+        ink.fillText(single, tx, hasCap ? opticalOffset : 0)
+      } else {
+        ink.fillText(single, tx, hasCap ? cy + opticalOffset : cy)
+      }
     } else {
-      ink.fillText(text, tx, hasCap ? cy + opticalOffset : cy)
+      const totalH = lines.length * lineH
+      const startY = (align & 3) === 1 && totalH < h
+        ? y + (h - totalH) / 2 + lineH / 2
+        : y + lineH / 2
+      if (scaleY !== 1) {
+        ink.translate(0, cy)
+        ink.scale(1, scaleY)
+        for (let i = 0; i < lines.length; i++) {
+          const ly = Math.round((startY + i * lineH) * scale) / scale
+          ink.fillText(lines[i], tx, (ly - cy) + (hasCap ? opticalOffset : 0))
+        }
+      } else {
+        for (let i = 0; i < lines.length; i++) {
+          const ly = Math.round((startY + i * lineH) * scale) / scale
+          ink.fillText(lines[i], tx, hasCap ? ly + opticalOffset : ly)
+        }
+      }
     }
   } finally {
     ink.restore()
@@ -1351,6 +1475,7 @@ export function readRuns(buffer, r, nr, text, nt, clips = null, clipCount = 0) {
       face,
       weight: face === 1 ? 500 : face === 2 ? 600 : face === 3 ? 700 : face === 5 ? 300 : 400,
       align: rawAlign & 3,
+      trimCap: (rawAlign & RUN_TRIM_CAP) !== 0,
       overlay: (rawAlign & RUN_OVERLAY) !== 0,
       ink: `rgba(${red},${green},${blue},${alpha / 255})`,
       text: decoder.decode(new Uint8Array(buffer, text + start, length)),

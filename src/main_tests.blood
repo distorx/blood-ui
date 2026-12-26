@@ -123,10 +123,12 @@ test "home hero and component pages route header, button, and switch interaction
     w.invalidate()
     let _ = w.step_with(app, mut sh, text, blood_ui.main.draw)
     let footer_brand_id = ui.key("app_root").child("shell").child("page").child("footer_bar").child("footer").child("brand_group").child("brand").child("action")
+    let footer_by_id = ui.key("app_root").child("shell").child("page").child("footer_bar").child("footer").child("brand_group").child("by").child("action")
     let footer_gh_id = ui.key("app_root").child("shell").child("page").child("footer_bar").child("footer").child("socials").child("github").child("action")
     let footer_x_id = ui.key("app_root").child("shell").child("page").child("footer_bar").child("footer").child("socials").child("x").child("action")
     let footer_discord_id = ui.key("app_root").child("shell").child("page").child("footer_bar").child("footer").child("socials").child("discord").child("action")
     assert w.a11y.node(footer_brand_id) is .Some(_)
+    assert w.a11y.node(footer_by_id) is .Some(_)
     assert w.a11y.node(footer_gh_id) is .Some(_)
     assert w.a11y.node(footer_x_id) is .Some(_)
     assert w.a11y.node(footer_discord_id) is .Some(_)
@@ -135,15 +137,18 @@ test "home hero and component pages route header, button, and switch interaction
     w.input_with(mut app, .Activate { id: footer_brand_id }, blood_ui.main.draw, blood_ui.main.on)
     assert app.pending_link == .Some(.WithDen)
     assert app.link_seq == 1u64
+    w.input_with(mut app, .Activate { id: footer_by_id }, blood_ui.main.draw, blood_ui.main.on)
+    assert app.pending_link == .Some(.WithDen)
+    assert app.link_seq == 2u64
     w.input_with(mut app, .Activate { id: footer_gh_id }, blood_ui.main.draw, blood_ui.main.on)
     assert app.pending_link == .Some(.Github)
-    assert app.link_seq == 2u64
+    assert app.link_seq == 3u64
     w.input_with(mut app, .Activate { id: footer_x_id }, blood_ui.main.draw, blood_ui.main.on)
     assert app.pending_link == .Some(.X)
-    assert app.link_seq == 3u64
+    assert app.link_seq == 4u64
     w.input_with(mut app, .Activate { id: footer_discord_id }, blood_ui.main.draw, blood_ui.main.on)
     assert app.pending_link == .Some(.Discord)
-    assert app.link_seq == 4u64
+    assert app.link_seq == 5u64
     assert app.mode is .Dark
 }
 
@@ -321,6 +326,8 @@ test "docs and every component doc page render headlessly and navigate" {
     let menu_id = ui.key("app_root").child("shell").child("topbar").child("nav").child("nav_left").child("menu_trigger").child("action")
     let .Some(menu_btn) = narrow.a11y.node(menu_id) else { assert false; return }
     assert menu_btn.role is .Button
+    // Topbar menu links are desktop-only; compact navigation lives in the sidebar sheet.
+    assert narrow.a11y.node(ui.key("app_root").child("shell").child("topbar").child("nav").child("nav_left").child("nav_links")) is .None
     narrow.input_with(mut app, .Activate { id: menu_id }, blood_ui.main.draw, blood_ui.main.on)
     assert app.sidebar_open
     let _ = narrow.step_with(app, mut sh, text, blood_ui.main.draw)

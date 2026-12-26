@@ -56,7 +56,7 @@ const SOCIAL_LOGOS = Object.freeze({
 
 const HOST_STYLE_ID = 'blood-ui-host-style'
 const HOST_STYLE_CSS = `@layer blood-ui-host {
-  #surface { position: relative; }
+  #surface { position: relative; touch-action: none; overscroll-behavior: none; }
   #surface > :is(canvas, #access, #access-overlay),
   :is(#access, #access-overlay) button { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
   :is(#access, #access-overlay) button { margin: 0; background: none; border: 0; padding: 0; color: transparent; border-radius: 6px; }
@@ -1017,6 +1017,7 @@ export async function start(opts = {}) {
   const [kind, draw] = renRes.value
   let width = 0, height = fixedHeight || posFinite(surface.clientHeight) || 134
   let scale = 1, serial = 0, sendSeq = 0, raf = 0, timer = 0, pointer = null, pointerCaptured = false
+  let touchDrag = null
   let detachWindowPointer = null, observer = null, sync = null, tornDown = false
   let lastInputWasPointer = false, lastFrame = null, lastStepNow = 0, lastRouteCode = 0, lastCopySeq = 0, lastLinkSeq = 0, toastTimer = 0, lastPointerPt = null, lastCursor = ''
 
@@ -1104,11 +1105,15 @@ export async function start(opts = {}) {
       detachWindowPointer = null
       detach()
     }
-    if (pointer === null) return
+    if (pointer === null) {
+      touchDrag = null
+      return
+    }
     const id = pointer
     const wasCaptured = pointerCaptured
     pointer = null
     pointerCaptured = false
+    touchDrag = null
     if (!wasCaptured || typeof surface.releasePointerCapture !== 'function') return
     try {
       if (typeof surface.hasPointerCapture !== 'function' || surface.hasPointerCapture(id)) {
@@ -1121,6 +1126,7 @@ export async function start(opts = {}) {
     if (tornDown) return
     tornDown = true
     stopSmoothScroll()
+    stopTouchFling()
     lastFrame = null
     lastInterleaved = false
     lastPointerPt = null
@@ -1177,6 +1183,7 @@ export async function start(opts = {}) {
     const nextRouteCode = ui.getRoute()
     if (nextRouteCode !== lastRouteCode) {
       stopSmoothScroll()
+      stopTouchFling()
       lastRouteCode = nextRouteCode
       const meta = routeMeta(nextRouteCode)
       applyDocumentMeta(meta)
@@ -1237,10 +1244,17 @@ export async function start(opts = {}) {
   // Exact critically-damped spring (zeta = 1): smooth acceleration from rest, zero overshoot,
   // identical feel at 60/120/144Hz.
   const SCROLL_OMEGA = 15.0
+  const TOUCH_SCROLL_SLOP16 = 128
+  const TOUCH_FLING_DECAY = 0.998
+  const TOUCH_FLING_K = -Math.log(TOUCH_FLING_DECAY)
+  const TOUCH_FLING_MIN_V = 0.02
+  const TOUCH_FLING_MAX_V = 40
   let scrollRemX16 = 0, scrollRemY16 = 0
   let scrollVelX = 0, scrollVelY = 0
   let scrollPt = null, scrollRaf = 0, scrollLastTs = 0
   let lastScrollMovePt = null
+  let touchFlingRaf = 0, touchFlingLastTs = 0, touchFlingVelX = 0, touchFlingVelY = 0
+  let touchFlingPt = null, touchFlingRemX = 0, touchFlingRemY = 0
 
   function stopSmoothScroll() {
     if (scrollRaf) { cancelAnimationFrame(scrollRaf); scrollRaf = 0 }
@@ -1250,6 +1264,85 @@ export async function start(opts = {}) {
     scrollVelY = 0
     scrollLastTs = 0
     lastScrollMovePt = null
+  }
+
+  function stopTouchFling() {
+    if (touchFlingRaf) { cancelAnimationFrame(touchFlingRaf); touchFlingRaf = 0 }
+    touchFlingLastTs = 0
+    touchFlingVelX = 0
+    touchFlingVelY = 0
+    touchFlingPt = null
+    touchFlingRemX = 0
+    touchFlingRemY = 0
+    lastScrollMovePt = null
+  }
+
+  function touchFlingVelocity(drag, now) {
+    const history = drag.history
+    if (!history || history.length < 2) return [0, 0]
+    const last = history[history.length - 1]
+    if (now - last.t > 100) return [0, 0]
+    let first = last
+    for (let i = history.length - 2; i >= 0; i--) {
+      if (now - history[i].t <= 120) first = history[i]
+      else break
+    }
+    const dt = last.t - first.t
+    if (dt < 4) return [0, 0]
+    let vx = (last.x - first.x) / dt
+    let vy = (last.y - first.y) / dt
+    const mag = Math.hypot(vx, vy)
+    if (mag > TOUCH_FLING_MAX_V) {
+      vx = vx / mag * TOUCH_FLING_MAX_V
+      vy = vy / mag * TOUCH_FLING_MAX_V
+    }
+    return [vx, vy]
+  }
+
+  function stepTouchFling(ts) {
+    touchFlingRaf = 0
+    if (tornDown || ui.dead || !touchFlingPt) {
+      stopTouchFling()
+      return
+    }
+    const now = Number.isFinite(ts) ? ts : performance.now()
+    const dt = touchFlingLastTs > 0
+      ? Math.min(50, Math.max(1, now - touchFlingLastTs))
+      : 16.6667
+    touchFlingLastTs = now
+    const decay = Math.pow(TOUCH_FLING_DECAY, dt)
+    const travel = (1 - decay) / TOUCH_FLING_K
+    touchFlingRemX += touchFlingVelX * travel
+    touchFlingRemY += touchFlingVelY * travel
+    touchFlingVelX *= decay
+    touchFlingVelY *= decay
+    const sx = clampI32(Math.round(touchFlingRemX))
+    const sy = clampI32(Math.round(touchFlingRemY))
+    touchFlingRemX -= sx
+    touchFlingRemY -= sy
+    if ((sx !== 0 || sy !== 0) && !sendScrollDirect(touchFlingPt, sx, sy, true)) {
+      stopTouchFling()
+      return
+    }
+    if (Math.abs(touchFlingVelX) >= TOUCH_FLING_MIN_V || Math.abs(touchFlingVelY) >= TOUCH_FLING_MIN_V) {
+      touchFlingRaf = requestAnimationFrame(stepTouchFling)
+    } else {
+      const pt = touchFlingPt
+      const fx = clampI32(Math.round(touchFlingRemX))
+      const fy = clampI32(Math.round(touchFlingRemY))
+      stopTouchFling()
+      if (fx !== 0 || fy !== 0) sendScrollDirect(pt, fx, fy, false)
+    }
+  }
+
+  function startTouchFling(pt, vx, vy) {
+    if (reducedMotion) return
+    if (Math.abs(vx) < TOUCH_FLING_MIN_V && Math.abs(vy) < TOUCH_FLING_MIN_V) return
+    stopTouchFling()
+    touchFlingPt = pt
+    touchFlingVelX = vx
+    touchFlingVelY = vy
+    touchFlingRaf = requestAnimationFrame(stepTouchFling)
   }
 
   // Advances a critically-damped spring moving position (-rem) toward 0 by `dt` seconds.
@@ -1350,6 +1443,7 @@ export async function start(opts = {}) {
     const nextS = Math.min(rawDpr || 1, 3)
     if (!nextW || !nextH || (nextW === width && nextH === height && nextS === scale)) return
     stopSmoothScroll()
+    stopTouchFling()
     width = nextW
     height = nextH
     scale = nextS
@@ -1418,17 +1512,29 @@ export async function start(opts = {}) {
     setText('renderer', kind === 'WebGPU' ? 'WebGPU uses the shared WGSL shader' : 'Canvas 2D draws the shapes here')
     const onPointerUp = e => {
       if (pointer === null || pointer !== e.pointerId) return
+      const drag = touchDrag
+      const wasScrolling = !!(drag && drag.scrolling)
+      const now = performance.now()
+      const velocity = wasScrolling ? touchFlingVelocity(drag, now) : [0, 0]
       releasePointer()
+      if (wasScrolling) {
+        if (velocity[0] !== 0 || velocity[1] !== 0) {
+          startTouchFling([drag.lastX, drag.lastY], velocity[0], velocity[1])
+        }
+        return
+      }
       if (!point(ev.up, e)) send(ev.cancel)
     }
     const onPointerCancel = e => {
       if (pointer === null || e.pointerId !== pointer) return
+      const wasScrolling = !!(touchDrag && touchDrag.scrolling)
       releasePointer()
-      send(ev.cancel)
+      if (!wasScrolling) send(ev.cancel)
     }
     listen(surface, 'pointerdown', e => {
       if (tornDown) return
       stopSmoothScroll()
+      stopTouchFling()
       lastInputWasPointer = true
       access.classList.add('pointer-focus')
       accessOverlay.classList.add('pointer-focus')
@@ -1449,6 +1555,17 @@ export async function start(opts = {}) {
       }
       pointer = e.pointerId
       pointerCaptured = captured
+      if (e.pointerType === 'touch') {
+        touchDrag = {
+          pointerId: e.pointerId,
+          startX: pt[0],
+          startY: pt[1],
+          lastX: pt[0],
+          lastY: pt[1],
+          history: [],
+          scrolling: false,
+        }
+      }
       if (!captured) {
         const capture = { capture: true }
         window.addEventListener('pointerup', onPointerUp, capture)
@@ -1470,6 +1587,36 @@ export async function start(opts = {}) {
       if (isInputElement(e.target)) {
         lastPointerPt = null
         updateCursor(null)
+        return
+      }
+      if (touchDrag && e.pointerId === touchDrag.pointerId) {
+        if (!e.isPrimary) return
+        const pt = readPoint(e)
+        if (!pt) return
+        lastPointerPt = pt
+        if (!touchDrag.scrolling) {
+          const dx = pt[0] - touchDrag.startX
+          const dy = pt[1] - touchDrag.startY
+          if (Math.abs(dx) < TOUCH_SCROLL_SLOP16 && Math.abs(dy) < TOUCH_SCROLL_SLOP16) {
+            send(ev.move, 0, pt[0], pt[1])
+            return
+          }
+          touchDrag.scrolling = true
+          touchDrag.lastX = pt[0]
+          touchDrag.lastY = pt[1]
+          touchDrag.history = [{ x: pt[0], y: pt[1], t: performance.now() }]
+          send(ev.cancel)
+          return
+        }
+        const dx = pt[0] - touchDrag.lastX
+        const dy = pt[1] - touchDrag.lastY
+        touchDrag.lastX = pt[0]
+        touchDrag.lastY = pt[1]
+        if (dx !== 0 || dy !== 0) {
+          touchDrag.history.push({ x: pt[0], y: pt[1], t: performance.now() })
+          if (touchDrag.history.length > 8) touchDrag.history.shift()
+          sendScrollDirect(pt, dx, dy, false)
+        }
         return
       }
       if (e.isPrimary && (pointer === null || e.pointerId === pointer)) {

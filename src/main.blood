@@ -468,12 +468,12 @@ priv fn nav(mut v: ui.View<Msg>, s: State, theme: blood_ui.styles.theme.Theme, c
                     })
                 }
             })
-            v.row("nav_links", ui.Box { w: .Hug, h: .Hug, align: .Center, gap: 4.0 }, |mut v| {
-                btn(mut v, "nav_docs", "Docs", docs_var, .Sm, theme, Msg.Navigate(.Docs))
-                if !compact {
+            if !compact {
+                v.row("nav_links", ui.Box { w: .Hug, h: .Hug, align: .Center, gap: 4.0 }, |mut v| {
+                    btn(mut v, "nav_docs", "Docs", docs_var, .Sm, theme, Msg.Navigate(.Docs))
                     btn(mut v, "nav_components", "Components", comps_var, .Sm, theme, Msg.Navigate(.Component(.Button)))
-                }
-            })
+                })
+            }
         })
         v.row("nav_actions", ui.Box { w: .Hug, h: .Hug, align: .Center, justify: .End, gap: if compact { 2.0 } else { 4.0 } }, |mut v| {
             let sep_st = v.style(blood_ui.styles.box.hairline(theme.border))
@@ -531,7 +531,7 @@ priv fn nav(mut v: ui.View<Msg>, s: State, theme: blood_ui.styles.theme.Theme, c
 }
 
 priv fn hero(mut v: ui.View<Msg>, s: State, theme: blood_ui.styles.theme.Theme, compact: bool, vw: f32) {
-    let headline_pt = if vw < 560.0 { 32.0 } else if vw < 960.0 { 52.0 } else { 60.0 }
+    let headline_pt = if vw < 560.0 { 28.0 } else if vw < 960.0 { 52.0 } else { 60.0 }
     v.col("hero", ui.Box { w: .Fill, h: .Hug, align: .Center, gap: if compact { 28.0 } else { 40.0 } }, |mut v| {
         hero_copy(mut v, theme, headline_pt, compact)
         hero_sample(mut v, s, theme)
@@ -541,9 +541,10 @@ priv fn hero(mut v: ui.View<Msg>, s: State, theme: blood_ui.styles.theme.Theme, 
 priv fn hero_copy(mut v: ui.View<Msg>, theme: blood_ui.styles.theme.Theme, headline_pt: f32, compact: bool) {
     let title_st = centered_style(mut v, headline_pt, ui.FACE_BOLD, theme.foreground)
     let mission_st = centered_style(mut v, if compact { 15.0 } else { 17.0 }, ui.FACE_REGULAR, theme.muted_foreground)
+    let title_h: ui.Sizing = if headline_pt < 32.0 { .Fixed { pt: 34.0 } } else { .Hug }
     v.col("center", ui.Box { w: .Fill, h: .Hug, align: .Center, max_w: 720.0 }, |mut v| {
-        v.text_box("title_1", "Build your own", .Fill, .Hug, title_st)
-        v.text_box("title_2", "component library.", .Fill, .Hug, title_st)
+        v.text_box("title_1", "Build your own", .Fill, title_h, title_st)
+        v.text_box("title_2", "component library.", .Fill, title_h, title_st)
         v.spacer("gap_title", .Fill, .Fixed { pt: if compact { 14.0 } else { 18.0 } })
         v.text_box("copy_1", "Free, open-source UI components for Blood.", .Fill, .Hug, mission_st)
         v.text_box("copy_2", "Copy one in. Then change it.", .Fill, .Hug, mission_st)
@@ -632,14 +633,35 @@ priv fn social_link_button(
     })
 }
 
+priv fn footer_by_link(mut v: ui.View<Msg>, theme: blood_ui.styles.theme.Theme) {
+    let by_st = text_style(mut v, 13.0, ui.FACE_REGULAR, theme.muted_foreground)
+    v.stack("by", ui.Box { w: .Hug, h: .Hug }, |mut v| {
+        let owner = v.scope_id().child("action")
+        let action_st = v.style(ui.Style {
+            font: ui.Font.sized(0.0, 0u8)
+            bg: .Some(ui.Color.clear())
+            hover_bg: .Some(ui.Color.clear())
+            pressed_bg: .Some(ui.Color.clear())
+            color: .Some(ui.Color.clear())
+            radius: blood_ui.styles.radius.MD
+            pad: ui.Insets.zero()
+            focus_for: owner
+        })
+        v.button_box("action", "by Den", .Fill, .Fill, action_st, Msg.OpenLink(.WithDen))
+        v.row("by_row", ui.Box { w: .Hug, h: .Hug, align: .Center }, |mut v| {
+            v.decorative()
+            v.text("label", "by Den", by_st)
+        })
+    })
+}
+
 priv fn footer(mut v: ui.View<Msg>, s: State, theme: blood_ui.styles.theme.Theme, compact: bool) {
     let _ = s
-    let by_st = text_style(mut v, 13.0, ui.FACE_REGULAR, theme.muted_foreground)
     if compact {
         v.col("footer", ui.Box { w: .Fill, h: .Hug, align: .Center, gap: 10.0 }, |mut v| {
             v.row("brand_group", ui.Box { w: .Hug, h: .Hug, align: .Center, gap: 6.0 }, |mut v| {
                 blood_ui.components.logo.logo_button(mut v, "brand", 18.0, 13.5, true, theme, Msg.OpenLink(.WithDen))
-                v.text("by", "by Den", by_st)
+                footer_by_link(mut v, theme)
             })
             v.row("socials", ui.Box { w: .Hug, h: .Hug, align: .Center, gap: 4.0 }, |mut v| {
                 social_link_button(mut v, "github", "GitHub", .Github, .Outline, theme)
@@ -651,7 +673,7 @@ priv fn footer(mut v: ui.View<Msg>, s: State, theme: blood_ui.styles.theme.Theme
         v.row("footer", ui.Box { w: .Fill, h: .Hug, align: .Center, justify: .SpaceBetween, gap: 16.0 }, |mut v| {
             v.row("brand_group", ui.Box { w: .Hug, h: .Hug, align: .Center, gap: 6.0 }, |mut v| {
                 blood_ui.components.logo.logo_button(mut v, "brand", 18.0, 13.5, true, theme, Msg.OpenLink(.WithDen))
-                v.text("by", "by Den", by_st)
+                footer_by_link(mut v, theme)
             })
             v.row("socials", ui.Box { w: .Hug, h: .Hug, align: .Center, gap: 4.0 }, |mut v| {
                 social_link_button(mut v, "github", "GitHub", .Github, .Outline, theme)

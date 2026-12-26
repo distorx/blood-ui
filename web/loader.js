@@ -1,5 +1,8 @@
 // Boots the vendored `pkg/ui/web` browser host against the zero-import Wasm app.
+import { inject } from '@vercel/analytics'
 import { revealCrawlableSummary, start } from './host.js'
+
+inject()
 
 function reportStartupError(err) {
   const errorEl = document.getElementById('error')
