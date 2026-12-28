@@ -1,0 +1,13 @@
+{
+  "name": "alert-dialog",
+  "title": "Alert Dialog",
+  "description": "Modal confirmation dialog blocking outside clicks.",
+  "dependencies": [
+    "dialog",
+    "button"
+  ],
+  "files": [
+    "src/components/alert_dialog/alert_dialog.blood",
+    "src/components/alert_dialog/styles.blood"
+  ]
+}

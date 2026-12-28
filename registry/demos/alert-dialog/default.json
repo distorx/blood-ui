@@ -1,0 +1,14 @@
+{
+  "name": "alert-dialog-default",
+  "title": "Alert Dialog Default",
+  "description": "Default interactive example for Alert Dialog.",
+  "dependencies": [
+    "alert-dialog",
+    "button",
+    "card"
+  ],
+  "files": [
+    "src/demo/alert_dialog/default.blood",
+    "src/demo/helpers.blood"
+  ]
+}
