@@ -1,0 +1,12 @@
+{
+  "name": "textarea",
+  "title": "Textarea",
+  "description": "Multi-line text field with label and helper text.",
+  "dependencies": [
+    "label"
+  ],
+  "files": [
+    "src/components/textarea/textarea.blood",
+    "src/components/textarea/styles.blood"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "textarea-default",
+  "title": "Textarea Default",
+  "description": "Default interactive example for Textarea.",
+  "dependencies": [
+    "textarea",
+    "button",
+    "card"
+  ],
+  "files": [
+    "src/demo/textarea/default.blood",
+    "src/demo/helpers.blood"
+  ]
+}
