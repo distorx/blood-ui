@@ -1,0 +1,14 @@
+{
+  "name": "empty-default",
+  "title": "Empty Default",
+  "description": "Default interactive example for Empty.",
+  "dependencies": [
+    "empty",
+    "button",
+    "card"
+  ],
+  "files": [
+    "src/demo/empty/default.blood",
+    "src/demo/helpers.blood"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "empty",
+  "title": "Empty",
+  "description": "Centered empty-state layout with icon and actions.",
+  "dependencies": [
+    "icon"
+  ],
+  "files": [
+    "src/components/empty/empty.blood",
+    "src/components/empty/styles.blood"
+  ]
+}
