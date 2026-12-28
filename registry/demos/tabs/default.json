@@ -1,0 +1,14 @@
+{
+  "name": "tabs-default",
+  "title": "Tabs Default",
+  "description": "Default interactive example for Tabs.",
+  "dependencies": [
+    "tabs",
+    "button",
+    "card"
+  ],
+  "files": [
+    "src/demo/tabs/default.blood",
+    "src/demo/helpers.blood"
+  ]
+}

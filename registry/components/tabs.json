@@ -1,0 +1,11 @@
+{
+  "name": "tabs",
+  "title": "Tabs",
+  "description": "Segmented tab bar switching panel content.",
+  "dependencies": [],
+  "files": [
+    "src/components/tabs/tabs.blood",
+    "src/components/tabs/styles.blood",
+    "src/primitives/tabs/state.blood"
+  ]
+}
