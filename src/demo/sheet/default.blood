@@ -22,13 +22,18 @@ pub fn default_demo(
     })
 }
 
-/// Full-viewport sheet overlay mounted at the app root while `side` is `.Some(...)`.
+/// Full-viewport sheet overlay mounted at the app root; stays mounted while sliding closed.
 pub fn demo_overlay(
     mut v: ui.View<blood_ui.main.Msg>,
     side: Option<blood_ui.components.sheet.SheetSide>,
+    last_side: blood_ui.components.sheet.SheetSide,
     theme: blood_ui.styles.theme.Theme,
 ) {
-    let .Some(edge) = side else { return }
+    let is_open = side is .Some(_)
+    let edge = match side {
+        .Some(e) => e
+        .None => last_side
+    }
     let (title, description) = match edge {
         blood_ui.components.sheet.SheetSide.Left => ("Navigation", "Slide-over drawer anchored to the left edge.")
         blood_ui.components.sheet.SheetSide.Right => ("Edit profile", "Update your workspace details. Changes save when you close.")
@@ -36,7 +41,7 @@ pub fn demo_overlay(
         blood_ui.components.sheet.SheetSide.Bottom => ("Actions", "Slide-over sheet anchored to the bottom edge.")
     }
     let props = blood_ui.components.sheet.SheetProps {
-        open: true
+        open: is_open
         side: edge
         width: 320.0
         height: 240.0

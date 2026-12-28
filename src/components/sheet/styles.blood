@@ -6,6 +6,8 @@ pub const DEFAULT_HEIGHT: f32 = 280.0
 pub const MIN_WIDTH: f32 = 220.0
 pub const MIN_HEIGHT: f32 = 160.0
 pub const COMPACT_PEEK: f32 = 40.0
+pub const SLIDE_OPEN_S: f32 = 0.28
+pub const SLIDE_CLOSE_S: f32 = 0.22
 
 pub const PANEL_PAD: f32 = blood_ui.styles.spacing.S6
 pub const PANEL_GAP: f32 = blood_ui.styles.spacing.S4
@@ -19,9 +21,9 @@ pub const DESCRIPTION_FONT_PT: f32 = blood_ui.styles.typography.BASE
 pub const SCRIM_ALPHA_LIGHT: f32 = 0.42
 pub const SCRIM_ALPHA_DARK: f32 = 0.68
 
-pub const SHADOW_BLUR: f32 = 16.0
-pub const SHADOW_ALPHA_LIGHT: f32 = 0.12
-pub const SHADOW_ALPHA_DARK: f32 = 0.32
+pub const SHADOW_BLUR: f32 = 6.0
+pub const SHADOW_ALPHA_LIGHT: f32 = 0.04
+pub const SHADOW_ALPHA_DARK: f32 = 0.12
 
 /// Resolved colors for a sheet overlay.
 @derive(Copy)
@@ -75,7 +77,7 @@ pub fn panel_height(target_h: f32, viewport_h: f32) -> f32 {
     if avail < MIN_HEIGHT { avail } else { clamped.max(MIN_HEIGHT) }
 }
 
-/// Viewport padding placing the sheet panel flush against `side`.
+/// Viewport padding placing the sheet panel flush against `side` when settled open.
 pub fn position_insets(
     side: SheetSide,
     vw: f32,
@@ -91,10 +93,28 @@ pub fn position_insets(
     }
 }
 
+/// Animated viewport padding for `Right` / `Bottom` sheets sliding smoothly at progress `p`.
+pub fn slide_insets(
+    side: SheetSide,
+    vw: f32,
+    vh: f32,
+    panel_w: f32,
+    panel_h: f32,
+    p: f32,
+) -> ui.Insets {
+    let clamped = std.f32.clamp(p, 0.0, 1.0)
+    match side {
+        SheetSide.Left => ui.Insets.zero()
+        SheetSide.Right => ui.Insets { left: (vw - panel_w * clamped).max(0.0), top: 0.0, right: 0.0, bottom: 0.0 }
+        SheetSide.Top => ui.Insets.zero()
+        SheetSide.Bottom => ui.Insets { left: 0.0, top: (vh - panel_h * clamped).max(0.0), right: 0.0, bottom: 0.0 }
+    }
+}
+
 priv fn panel_style(p: SheetPalette, side: SheetSide) -> ui.Style {
     let dy = match side {
-        SheetSide.Top => 4.0
-        SheetSide.Bottom => -4.0
+        SheetSide.Top => 2.0
+        SheetSide.Bottom => -2.0
         _ => 0.0
     }
     ui.Style {
