@@ -67,6 +67,8 @@ pub const TOAST_MAX_W: f32 = 380.0
 pub const TOAST_VIEWPORT_PAD: f32 = blood_ui.styles.spacing.S5
 pub const TOAST_TITLE_PT: f32 = blood_ui.styles.typography.BASE
 pub const TOAST_DESC_PT: f32 = blood_ui.styles.typography.SM
+pub const AUTO_DISMISS_MS: u64 = 5_000u64
+pub const AUTO_DISMISS_NS: i64 = 5_000_000_000i64
 
 priv fn container_style(p: ToastPalette) -> ui.Style {
     blood_ui.styles.box.surface(
