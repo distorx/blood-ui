@@ -1,0 +1,14 @@
+{
+  "name": "scroll-area-default",
+  "title": "Scroll Area Default",
+  "description": "Default interactive example for Scroll Area.",
+  "dependencies": [
+    "scroll-area",
+    "button",
+    "card"
+  ],
+  "files": [
+    "src/demo/scroll_area/default.blood",
+    "src/demo/helpers.blood"
+  ]
+}

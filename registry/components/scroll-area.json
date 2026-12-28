@@ -1,0 +1,10 @@
+{
+  "name": "scroll-area",
+  "title": "Scroll Area",
+  "description": "Fixed-height clipped scrollable viewport container.",
+  "dependencies": [],
+  "files": [
+    "src/components/scroll_area/scroll_area.blood",
+    "src/components/scroll_area/styles.blood"
+  ]
+}

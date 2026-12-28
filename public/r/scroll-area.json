@@ -1,0 +1,14 @@
+{
+  "title": "Scroll Area",
+  "description": "Fixed-height clipped scrollable viewport container.",
+  "files": [
+    {
+      "name": "src/components/scroll_area/scroll_area.blood",
+      "content": "/// shadcn/ui-style ScrollArea wrapper around `ui.View.scroll`.\nnamespace blood_ui.components.scroll_area\n\n/// Emits a fixed-height clipped scrollable container.\npub fn scroll_area<Msg>(\n    mut v: ui.View<Msg>,\n    key: str,\n    height: f32,\n    bordered: bool,\n    pad: f32,\n    theme: blood_ui.styles.theme.Theme,\n    body: |mut ui.View<Msg>| -> (),\n) {\n    let f_st = v.style(ui.Style { clip_children: true, ..frame_style(bordered, theme) })\n    let inner_st = v.style(ui.Style { pad: ui.Insets.all(pad) })\n    v.col(key, ui.Box { w: .Fill, h: .Fixed { pt: height }, style: f_st }, |mut v| {\n        v.scroll(\"viewport\", ui.Box { w: .Fill, h: .Fill }, |mut v| {\n            v.col(\"content\", ui.Box { w: .Fill, h: .Hug, gap: 6.0, style: inner_st }, |mut v| {\n                body(mut v)\n            })\n        })\n    })\n}\n"
+    },
+    {
+      "name": "src/components/scroll_area/styles.blood",
+      "content": "/// Styling tokens for ScrollArea.\nnamespace blood_ui.components.scroll_area\n\npub const DEFAULT_PAD: f32 = 12.0\n\npriv fn frame_style(bordered: bool, theme: blood_ui.styles.theme.Theme) -> ui.Style {\n    if bordered {\n        blood_ui.styles.box.surface(\n            theme.card,\n            theme.border,\n            1.0,\n            blood_ui.styles.radius.MD,\n            .Rounded,\n            ui.Insets.zero(),\n        )\n    } else {\n        ui.Style { bg: .Some(ui.Color.clear()) }\n    }\n}\n"
+    }
+  ]
+}
