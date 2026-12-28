@@ -1,0 +1,15 @@
+{
+  "name": "combobox",
+  "title": "Combobox",
+  "description": "Searchable select dropdown with live filtering.",
+  "dependencies": [
+    "select",
+    "divider",
+    "icon"
+  ],
+  "files": [
+    "src/components/combobox/combobox.blood",
+    "src/components/combobox/styles.blood",
+    "src/primitives/combobox/state.blood"
+  ]
+}

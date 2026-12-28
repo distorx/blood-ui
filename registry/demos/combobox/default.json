@@ -1,0 +1,14 @@
+{
+  "name": "combobox-default",
+  "title": "Combobox Default",
+  "description": "Default interactive example for Combobox.",
+  "dependencies": [
+    "combobox",
+    "button",
+    "card"
+  ],
+  "files": [
+    "src/demo/combobox/default.blood",
+    "src/demo/helpers.blood"
+  ]
+}
