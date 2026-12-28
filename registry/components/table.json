@@ -1,0 +1,12 @@
+{
+  "name": "table",
+  "title": "Table",
+  "description": "Bordered data table with header, rows, and caption.",
+  "dependencies": [
+    "divider"
+  ],
+  "files": [
+    "src/components/table/table.blood",
+    "src/components/table/styles.blood"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "table-default",
+  "title": "Table Default",
+  "description": "Default interactive example for Table.",
+  "dependencies": [
+    "table",
+    "button",
+    "card"
+  ],
+  "files": [
+    "src/demo/table/default.blood",
+    "src/demo/helpers.blood"
+  ]
+}
