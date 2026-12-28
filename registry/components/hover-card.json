@@ -1,0 +1,10 @@
+{
+  "name": "hover-card",
+  "title": "Hover Card",
+  "description": "Rich preview card revealed on hover.",
+  "dependencies": [],
+  "files": [
+    "src/components/hover_card/hover_card.blood",
+    "src/components/hover_card/styles.blood"
+  ]
+}

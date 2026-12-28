@@ -1,0 +1,14 @@
+{
+  "name": "hover-card-default",
+  "title": "Hover Card Default",
+  "description": "Default interactive example for Hover Card.",
+  "dependencies": [
+    "hover-card",
+    "button",
+    "card"
+  ],
+  "files": [
+    "src/demo/hover_card/default.blood",
+    "src/demo/helpers.blood"
+  ]
+}
