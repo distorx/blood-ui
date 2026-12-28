@@ -1,0 +1,14 @@
+{
+  "name": "popover-default",
+  "title": "Popover Default",
+  "description": "Default interactive example for Popover.",
+  "dependencies": [
+    "popover",
+    "button",
+    "card"
+  ],
+  "files": [
+    "src/demo/popover/default.blood",
+    "src/demo/helpers.blood"
+  ]
+}

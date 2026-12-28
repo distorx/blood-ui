@@ -1,0 +1,13 @@
+{
+  "name": "popover",
+  "title": "Popover",
+  "description": "Anchored panel toggled from a trigger button.",
+  "dependencies": [
+    "button"
+  ],
+  "files": [
+    "src/components/popover/popover.blood",
+    "src/components/popover/styles.blood",
+    "src/primitives/popover/state.blood"
+  ]
+}
