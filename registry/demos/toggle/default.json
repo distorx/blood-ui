@@ -1,0 +1,14 @@
+{
+  "name": "toggle-default",
+  "title": "Toggle Default",
+  "description": "Default interactive example for Toggle.",
+  "dependencies": [
+    "toggle",
+    "button",
+    "card"
+  ],
+  "files": [
+    "src/demo/toggle/default.blood",
+    "src/demo/helpers.blood"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "toggle",
+  "title": "Toggle",
+  "description": "Pressable two-state button with outline variant.",
+  "dependencies": [],
+  "files": [
+    "src/components/toggle/toggle.blood",
+    "src/components/toggle/styles.blood"
+  ]
+}
