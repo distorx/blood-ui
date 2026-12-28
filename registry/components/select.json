@@ -1,0 +1,13 @@
+{
+  "name": "select",
+  "title": "Select",
+  "description": "Dropdown option picker with check indicator.",
+  "dependencies": [
+    "icon"
+  ],
+  "files": [
+    "src/components/select/select.blood",
+    "src/components/select/styles.blood",
+    "src/primitives/select/state.blood"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "select-default",
+  "title": "Select Default",
+  "description": "Default interactive example for Select.",
+  "dependencies": [
+    "select",
+    "button",
+    "card"
+  ],
+  "files": [
+    "src/demo/select/default.blood",
+    "src/demo/helpers.blood"
+  ]
+}
