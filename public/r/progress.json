@@ -1,0 +1,14 @@
+{
+  "title": "Progress",
+  "description": "Determinate horizontal progress bar with label.",
+  "files": [
+    {
+      "name": "src/components/progress/progress.blood",
+      "content": "/// shadcn/ui-style horizontal Progress bar.\nnamespace blood_ui.components.progress\n\n/// Clamps `percent` into `0.0..=100.0`.\n@inline\npub fn clamp_percent(percent: f32) -> f32 {\n    percent.max(0.0).min(100.0)\n}\n\n/// Emits a determinate horizontal progress bar of width `track_w` points.\npub fn progress<Msg>(\n    mut v: ui.View<Msg>,\n    key: str,\n    percent: f32,\n    track_w: f32,\n    theme: blood_ui.styles.theme.Theme,\n) {\n    let pct = clamp_percent(percent)\n    let fill_w = (track_w * (pct / 100.0)).max(0.0).min(track_w)\n    v.stack(key, ui.Box {\n        w: .Fixed { pt: track_w }\n        h: .Fixed { pt: TRACK_H }\n        style: v.style(track_style(theme))\n    }, |mut v| {\n        v.rect(\"indicator\", ui.Box {\n            w: .Fixed { pt: fill_w }\n            h: .Fixed { pt: TRACK_H }\n            style: v.style(fill_style(theme))\n        })\n    })\n}\n\n/// Emits a progress bar paired with a label and right-aligned percentage readout.\npub fn progress_labeled<Msg>(\n    mut v: ui.View<Msg>,\n    key: str,\n    label: str,\n    percent: f32,\n    track_w: f32,\n    theme: blood_ui.styles.theme.Theme,\n) {\n    let pct = clamp_percent(percent)\n    let shown = pct.to_u64()\n    let lbl_st = v.style(blood_ui.styles.box.text(blood_ui.styles.typography.medium(blood_ui.styles.typography.SM), theme.foreground))\n    let val_st = v.style(blood_ui.styles.box.text(ui.Font.sized(blood_ui.styles.typography.SM, ui.FACE_MONO), theme.muted_foreground))\n    v.col(key, ui.Box { w: .Fixed { pt: track_w }, h: .Hug, gap: 6.0 }, |mut v| {\n        v.row(\"meta\", ui.Box { w: .Fill, h: .Hug, align: .Center, justify: .SpaceBetween }, |mut v| {\n            v.text(\"label\", label, lbl_st)\n            v.text(\"value\", \"${shown}%\", val_st)\n        })\n        progress(mut v, \"bar\", pct, track_w, theme)\n    })\n}\n"
+    },
+    {
+      "name": "src/components/progress/styles.blood",
+      "content": "/// Styling tokens for Progress.\nnamespace blood_ui.components.progress\n\npub const TRACK_H: f32 = 8.0\npub const DEFAULT_W: f32 = 280.0\n\npriv fn track_style(theme: blood_ui.styles.theme.Theme) -> ui.Style {\n    ui.Style {\n        bg: .Some(theme.secondary)\n        radius: blood_ui.styles.radius.FULL\n        corners: .Capsule\n        clip_children: true\n    }\n}\n\npriv fn fill_style(theme: blood_ui.styles.theme.Theme) -> ui.Style {\n    ui.Style {\n        bg: .Some(theme.primary)\n        radius: blood_ui.styles.radius.FULL\n        corners: .Capsule\n    }\n}\n"
+    }
+  ]
+}

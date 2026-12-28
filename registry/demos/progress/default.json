@@ -1,0 +1,14 @@
+{
+  "name": "progress-default",
+  "title": "Progress Default",
+  "description": "Default interactive example for Progress.",
+  "dependencies": [
+    "progress",
+    "button",
+    "card"
+  ],
+  "files": [
+    "src/demo/progress/default.blood",
+    "src/demo/helpers.blood"
+  ]
+}

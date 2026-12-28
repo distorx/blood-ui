@@ -1,0 +1,10 @@
+{
+  "name": "progress",
+  "title": "Progress",
+  "description": "Determinate horizontal progress bar with label.",
+  "dependencies": [],
+  "files": [
+    "src/components/progress/progress.blood",
+    "src/components/progress/styles.blood"
+  ]
+}
