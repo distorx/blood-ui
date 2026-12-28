@@ -1,0 +1,14 @@
+{
+  "name": "slider",
+  "title": "Slider",
+  "description": "Bounded range slider with step controls.",
+  "dependencies": [
+    "button",
+    "icon"
+  ],
+  "files": [
+    "src/components/slider/slider.blood",
+    "src/components/slider/styles.blood",
+    "src/primitives/slider/state.blood"
+  ]
+}

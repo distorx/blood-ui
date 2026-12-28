@@ -1,0 +1,14 @@
+{
+  "name": "slider-default",
+  "title": "Slider Default",
+  "description": "Default interactive example for Slider.",
+  "dependencies": [
+    "slider",
+    "button",
+    "card"
+  ],
+  "files": [
+    "src/demo/slider/default.blood",
+    "src/demo/helpers.blood"
+  ]
+}
