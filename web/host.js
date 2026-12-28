@@ -1,7 +1,7 @@
 import { EV, A11Y_ACT, ROLE, A11Y_FLAG, CTRL_OVERLAY, EDIT_OP, STRIDE } from './abi.js'
 import { bindEditor } from './editor.js'
 import { openWindow } from './window.js'
-import { load, renderer } from './render.js'
+import { hasOverlayQuads, load, renderer } from './render.js'
 import { ROUTES } from './route-meta.js'
 
 // Browsers wrap `setTimeout` delays past signed 32-bit int max to 1 ms.
@@ -21,9 +21,10 @@ function applyOverlayBoxStyle(el) {
   el.style.pointerEvents = 'none'
 }
 
-// Mounts `#overlay`, `#overlay-labels`, and `#access-overlay` directly after `#access` so
-// opaque overlays paint above base HTML inputs while overlay-owned controls stay visible
-// above `#overlay-labels` and `pointer-events: none` keeps uncovered controls interactive.
+// Mounts `#access-icons`, `#overlay`, `#overlay-labels`, and `#access-overlay` directly after
+// `#access` so occluded brand/social icons stay visible under clear dropdown backdrops (and dim
+// naturally beneath modal scrims), opaque overlays paint above base HTML inputs, and
+// overlay-owned controls stay visible above `#overlay-labels`.
 export function ensureOverlayCanvases(surface, access) {
   const createdIds = []
   const placeAfter = (id, tag, ariaHidden, after) => {
@@ -42,10 +43,11 @@ export function ensureOverlayCanvases(surface, access) {
     }
     return c
   }
-  const overlayBack = placeAfter('overlay', 'canvas', true, access)
+  const accessIcons = placeAfter('access-icons', 'div', true, access)
+  const overlayBack = placeAfter('overlay', 'canvas', true, accessIcons)
   const overlayLabels = placeAfter('overlay-labels', 'canvas', true, overlayBack)
   const accessOverlay = placeAfter('access-overlay', 'div', false, overlayLabels)
-  return { overlayBack, overlayLabels, accessOverlay, createdIds }
+  return { accessIcons, overlayBack, overlayLabels, accessOverlay, createdIds }
 }
 
 const SOCIAL_LOGOS = Object.freeze({
@@ -57,10 +59,11 @@ const SOCIAL_LOGOS = Object.freeze({
 const HOST_STYLE_ID = 'blood-ui-host-style'
 const HOST_STYLE_CSS = `@layer blood-ui-host {
   #surface { position: relative; touch-action: none; overscroll-behavior: none; }
-  #surface > :is(canvas, #access, #access-overlay),
-  :is(#access, #access-overlay) button { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  #surface > :is(canvas, #access, #access-icons, #access-overlay),
+  :is(#access, #access-overlay) button,
+  #access-icons > span { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
   :is(#access, #access-overlay) button { margin: 0; background: none; border: 0; padding: 0; color: transparent; border-radius: 6px; }
-  :is(#access, #access-overlay) button[data-brand-logo]::before {
+  :is(#access, #access-icons, #access-overlay) :is(button, span)[data-brand-logo]::before {
     content: "";
     position: absolute;
     top: 0;
@@ -75,7 +78,7 @@ const HOST_STYLE_CSS = `@layer blood-ui-host {
     background-size: contain;
     pointer-events: none;
   }
-  :is(#access, #access-overlay) button[data-social]::before {
+  :is(#access, #access-icons, #access-overlay) :is(button, span)[data-social]::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -94,7 +97,9 @@ const HOST_STYLE_CSS = `@layer blood-ui-host {
     pointer-events: none;
   }
   :is(#access, #access-overlay) button:focus-visible { outline: 1.5px solid #dee2e7; outline-offset: -5px; border-radius: 12px; }
-  :is(#access, #access-overlay) input { position: absolute; top: 0; left: 0; margin: 0; pointer-events: auto; user-select: text; touch-action: auto; background: transparent; border: 0; padding: 0 10px; font: 13px "Geist", system-ui, sans-serif; color: #efeff1; caret-color: #b9d5ff; border-radius: 6px; min-width: 0; box-sizing: border-box; outline: none; }
+  :is(#access, #access-overlay) input { position: absolute; top: 0; left: 0; margin: 0; pointer-events: auto; user-select: text; touch-action: auto; background: transparent; border: 0; padding: 0 10px; font: 13px "Geist", system-ui, sans-serif; color: var(--input-ink, #efeff1); caret-color: var(--input-caret, #b9d5ff); border-radius: 6px; min-width: 0; box-sizing: border-box; outline: none; }
+  :is(#access, #access-overlay) input::placeholder { color: var(--muted-ink, #71717a); opacity: 1; }
+  :is(#access, #access-overlay) input[data-otp="1"] { color: transparent; caret-color: transparent; padding: 0; letter-spacing: 0; }
   :is(#access, #access-overlay):not(.blood-focus) input:focus-visible,
   :is(#access, #access-overlay).no-shapes input:focus-visible { outline: 1.5px solid #dee2e7; outline-offset: 2px; }
   @media (forced-colors: none) {
@@ -349,17 +354,33 @@ const keyCode = key => key === 'Enter' ? 13
 // The DOM is a keyboard and accessibility surface split between base (`#access`) and overlay
 // (`#access-overlay`) containers. Pointer hits are resolved inside Window.input, even when
 // controls cross in the middle of a spring.
-export function semantics(access, accessOverlay, send, commit, getPointerMode = null) {
+export function semantics(access, accessOverlay, send, commit, getPointerMode = null, accessIcons = null) {
   const containers = accessOverlay ? [access, accessOverlay] : [access]
   const nodes = new Map()
   const pendingMoves = new Map()
   const pendingBlurDrops = new Map()
   const parked = new Set()
+  const savedIcons = new Map()
+  const iconGhosts = new Map()
   let syncing = false, destroyed = false, lastFocus = 0n, syncedFocus = 0n, blurring = null
-  let lastSyncOwned = false, hadExternalBlur = false
+  let lastSyncOwned = false, hadExternalBlur = false, lastIsDark = false
   let modalOpen = false, modalReturnId = 0n, modalReturnEl = null
   let prevAccessInert = false, prevAccessAriaHidden = null
   let prevOverlayRole = null, prevOverlayAriaModal = null, prevOverlayTabIndex = null, prevOverlayAriaLabel = null
+  const clearIconGhosts = () => {
+    for (const span of iconGhosts.values()) span.remove()
+    iconGhosts.clear()
+  }
+  const adjustGhostX = (entry, vw) => {
+    const x = entry.rect[0]
+    if (!(vw > 0 && entry.vw > 0 && vw !== entry.vw)) return x
+    const padX = w => (w > 1328 ? (w - 1280) * 0.5 : 24)
+    const center = x + entry.rect[2] * 0.5
+    if (center > entry.vw * 0.5) {
+      return x + ((vw - padX(vw)) - (entry.vw - padX(entry.vw)))
+    }
+    return x + (padX(vw) - padX(entry.vw))
+  }
   const restoreModalAttrs = () => {
     if (!modalOpen || !accessOverlay) return
     modalOpen = false
@@ -620,13 +641,31 @@ export function semantics(access, accessOverlay, send, commit, getPointerMode = 
       setClass('blood-focus', !!frame.ring && !pointerFocus)
       if (pointerFocus) setClass('pointer-focus', true)
       else if (getPointerMode || frame.pointerFocus === false || frame.ring || !frame.focus) setClass('pointer-focus', false)
-      const isDark = frame.controls.some(c => c.name === 'Light mode')
+      const hasLightToggle = frame.controls.some(c => c.name === 'Light mode')
+      const hasDarkToggle = frame.controls.some(c => c.name === 'Dark mode')
+      if (hasLightToggle || hasDarkToggle) lastIsDark = hasLightToggle
+      const isDark = lastIsDark
       const socialInk = isDark ? '#fafafa' : '#09090b'
+      const inputInk = isDark ? '#fafafa' : '#09090b'
+      const inputCaret = isDark ? '#fafafa' : '#18181b'
+      const mutedInk = isDark ? '#a1a1aa' : '#71717a'
       if (access.style.getPropertyValue('--social-ink') !== socialInk) {
         access.style.setProperty('--social-ink', socialInk)
         accessOverlay?.style.setProperty('--social-ink', socialInk)
+        accessIcons?.style.setProperty('--social-ink', socialInk)
+      }
+      if (access.style.getPropertyValue('--input-ink') !== inputInk) {
+        access.style.setProperty('--input-ink', inputInk)
+        accessOverlay?.style.setProperty('--input-ink', inputInk)
+        access.style.setProperty('--input-caret', inputCaret)
+        accessOverlay?.style.setProperty('--input-caret', inputCaret)
+        access.style.setProperty('--muted-ink', mutedInk)
+        accessOverlay?.style.setProperty('--muted-ink', mutedInk)
       }
       const live = new Set()
+      const currentIcons = new Map()
+      const surfW = posFinite(surfaceEl?.clientWidth)
+      const surfH = posFinite(surfaceEl?.clientHeight)
       let baseIx = 0, ovIx = 0
       for (const c of frame.controls) {
         live.add(c.id)
@@ -652,6 +691,11 @@ export function semantics(access, accessOverlay, send, commit, getPointerMode = 
           if (b.readOnly !== readOnly) b.readOnly = readOnly
         }
         if (b.ariaLabel !== c.name) b.ariaLabel = c.name
+        if (input && c.name === 'OTP code') {
+          if (b.dataset.otp !== '1') b.dataset.otp = '1'
+        } else if (b.dataset.otp) {
+          delete b.dataset.otp
+        }
         const isBrandLogo = !input && c.name === 'BloodUI'
         if (isBrandLogo) {
           const wantLogo = isDark ? 'url("/favicon.svg")' : 'url("/favicon-light.svg")'
@@ -677,6 +721,16 @@ export function semantics(access, accessOverlay, send, commit, getPointerMode = 
         } else if (b.dataset.social) {
           delete b.dataset.social
           b.style.removeProperty('--social-url')
+        }
+        if (!isOverlay && (isBrandLogo || socialUrl)) {
+          currentIcons.set(c.id, {
+            name: c.name,
+            rect: [x, y, w, h],
+            isBrand: isBrandLogo,
+            socialUrl,
+            vw: surfW,
+            vh: surfH,
+          })
         }
         if (input) b.syncEditor(c, frame)
         const isPlainButton = !input && c.role !== ROLE.switch
@@ -743,6 +797,55 @@ export function semantics(access, accessOverlay, send, commit, getPointerMode = 
           clearedParkedFocus = true
         }
         dropNode(id, b)
+      }
+      const overlayOpen = hasOverlayQuads(frame)
+      if (!overlayOpen) {
+        savedIcons.clear()
+        for (const [id, entry] of currentIcons) savedIcons.set(id, entry)
+        if (iconGhosts.size > 0) clearIconGhosts()
+      } else {
+        for (const [id, entry] of currentIcons) savedIcons.set(id, entry)
+        if (accessIcons) {
+          const wantGhosts = new Set()
+          for (const [id, entry] of savedIcons) {
+            if (live.has(id)) continue
+            wantGhosts.add(id)
+            let span = iconGhosts.get(id)
+            if (!span) {
+              span = document.createElement('span')
+              span.setAttribute('aria-hidden', 'true')
+              iconGhosts.set(id, span)
+              accessIcons.appendChild(span)
+            }
+            const gx = adjustGhostX(entry, surfW)
+            const [, gy, gw, gh] = entry.rect
+            span.style.transform = `translate3d(${gx}px,${gy}px,0)`
+            span.style.width = `${gw}px`
+            span.style.height = `${gh}px`
+            if (entry.isBrand) {
+              const wantLogo = isDark ? 'url("/favicon.svg")' : 'url("/favicon-light.svg")'
+              const iconSize = `${Math.max(0, Math.round(Math.min(gw, gh)))}px`
+              if (span.dataset.brandLogo !== wantLogo) {
+                span.dataset.brandLogo = wantLogo
+                span.style.setProperty('--brand-logo-url', wantLogo)
+              }
+              if (span.style.getPropertyValue('--brand-icon-size') !== iconSize) {
+                span.style.setProperty('--brand-icon-size', iconSize)
+              }
+            } else if (entry.socialUrl) {
+              if (span.dataset.social !== entry.name) {
+                span.dataset.social = entry.name
+                span.style.setProperty('--social-url', `url("${entry.socialUrl}")`)
+              }
+            }
+          }
+          for (const [id, span] of iconGhosts) {
+            if (!wantGhosts.has(id)) {
+              span.remove()
+              iconGhosts.delete(id)
+            }
+          }
+        }
       }
       const activeStillComposing = !!(activeWasInAccess && active.isComposing?.())
       const wantModal = !!(frame.modal && accessOverlay)
@@ -875,6 +978,8 @@ export function semantics(access, accessOverlay, send, commit, getPointerMode = 
     }
     for (const b of [...pendingBlurDrops.keys()]) clearBlurDrop(b)
     for (const id of [...parked]) nodes.get(id)?.remove()
+    clearIconGhosts()
+    savedIcons.clear()
     parked.clear()
     pendingMoves.clear()
     nodes.clear()
@@ -975,7 +1080,7 @@ export async function start(opts = {}) {
     ? posFinite(Number(surface.dataset.height)) : 0
   if (fixedHeight > 0) surface.style.height = `${fixedHeight}px`
   const ink = labelsEl.getContext('2d')
-  const { overlayBack, overlayLabels, accessOverlay, createdIds: createdOverlayIds } = ensureOverlayCanvases(surface, access)
+  const { accessIcons, overlayBack, overlayLabels, accessOverlay, createdIds: createdOverlayIds } = ensureOverlayCanvases(surface, access)
   const overlayInk = overlayLabels.getContext('2d')
   let releaseHostStyle = () => {}
   let createdLiveIds = []
@@ -1016,10 +1121,12 @@ export async function start(opts = {}) {
   const bytes = wasmRes.value
   const [kind, draw] = renRes.value
   let width = 0, height = fixedHeight || posFinite(surface.clientHeight) || 134
+  const RIGHT_BUTTON_MOD = 1 << 16
   let scale = 1, serial = 0, sendSeq = 0, raf = 0, timer = 0, pointer = null, pointerCaptured = false
+  let rightPointer = null, lastRightClickConsumed = false, rightClickAt = 0
   let touchDrag = null
   let detachWindowPointer = null, observer = null, sync = null, tornDown = false
-  let lastInputWasPointer = false, lastFrame = null, lastStepNow = 0, lastRouteCode = 0, lastCopySeq = 0, lastLinkSeq = 0, toastTimer = 0, lastPointerPt = null, lastCursor = ''
+  let lastInputWasPointer = false, lastFrame = null, lastStepNow = 0, lastRouteCode = 0, lastCopySeq = 0, lastLinkSeq = 0, lastPointerPt = null, lastCursor = ''
 
   function cursorForPoint(frame, pt) {
     if (!frame || !pt || !frame.controls) return ''
@@ -1091,10 +1198,6 @@ export async function start(opts = {}) {
     if (timer) { clearTimeout(timer); timer = 0 }
   }
 
-  function clearToastTimer() {
-    if (toastTimer) { clearTimeout(toastTimer); toastTimer = 0 }
-  }
-
   function paint(frame) {
     lastInterleaved = !!draw(frame, width, height, scale, { baseInk: ink, overlayInk, showShapes, showLabels })
   }
@@ -1122,6 +1225,12 @@ export async function start(opts = {}) {
     } catch {}
   }
 
+  function clearRightPointer() {
+    rightPointer = null
+    lastRightClickConsumed = false
+    rightClickAt = 0
+  }
+
   function teardown() {
     if (tornDown) return
     tornDown = true
@@ -1133,13 +1242,14 @@ export async function start(opts = {}) {
     lastCursor = ''
     surface.style.cursor = ''
     releasePointer()
+    clearRightPointer()
     observer?.disconnect()
     clearSchedule()
-    clearToastTimer()
     sync?.destroy()
     while (cleanups.length) cleanups.pop()()
     destroyRenderer()
     while (access.firstChild) access.firstChild.remove()
+    while (accessIcons.firstChild) accessIcons.firstChild.remove()
     while (accessOverlay.firstChild) accessOverlay.firstChild.remove()
     removeCreatedOverlays()
     try { ui?.close() } catch {}
@@ -1210,11 +1320,6 @@ export async function start(opts = {}) {
           if (ok) announcer.announce('Agent instruction copied. Give it to your coding agent.', true)
         })
       }
-      clearToastTimer()
-      toastTimer = setTimeout(() => {
-        toastTimer = 0
-        if (!tornDown && !ui.dead && ui.dismissToast()) send()
-      }, 4000)
     }
     const state = frame.wakeup.kind === 'now' ? 'moving' : frame.wakeup.kind === 'at' ? 'waiting' : 'at rest'
     setText('counter', `${++serial} · ${state}`)
@@ -1507,10 +1612,17 @@ export async function start(opts = {}) {
         failRuntime(err)
         return false
       }
-    }, () => lastInputWasPointer)
+    }, () => lastInputWasPointer, accessIcons)
     setText('status', `Blood / Wasm / ${kind}`)
     setText('renderer', kind === 'WebGPU' ? 'WebGPU uses the shared WGSL shader' : 'Canvas 2D draws the shapes here')
     const onPointerUp = e => {
+      if (rightPointer !== null && rightPointer === e.pointerId) {
+        rightPointer = null
+        const pt = readPoint(e)
+        if (pt) send(ev.up, RIGHT_BUTTON_MOD, pt[0], pt[1])
+        else send(ev.cancel)
+        return
+      }
       if (pointer === null || pointer !== e.pointerId) return
       const drag = touchDrag
       const wasScrolling = !!(drag && drag.scrolling)
@@ -1526,11 +1638,20 @@ export async function start(opts = {}) {
       if (!point(ev.up, e)) send(ev.cancel)
     }
     const onPointerCancel = e => {
+      if (rightPointer !== null && e.pointerId === rightPointer) {
+        rightPointer = null
+        send(ev.cancel)
+        return
+      }
       if (pointer === null || e.pointerId !== pointer) return
       const wasScrolling = !!(touchDrag && touchDrag.scrolling)
       releasePointer()
       if (!wasScrolling) send(ev.cancel)
     }
+    const isSecondaryClick = e => e.button === 2 || (
+      e.button === 0 && e.ctrlKey && !e.metaKey && !e.altKey
+      && typeof navigator !== 'undefined' && /Mac/i.test(navigator.platform || '')
+    )
     listen(surface, 'pointerdown', e => {
       if (tornDown) return
       stopSmoothScroll()
@@ -1538,6 +1659,23 @@ export async function start(opts = {}) {
       lastInputWasPointer = true
       access.classList.add('pointer-focus')
       accessOverlay.classList.add('pointer-focus')
+      if (e.isPrimary && isSecondaryClick(e)) {
+        lastRightClickConsumed = false
+        rightClickAt = 0
+        if (isInputElement(e.target)) return
+        const pt = readPoint(e)
+        if (!pt) return
+        const before = lastFrame ? frameDigest(lastFrame) : null
+        rightPointer = e.pointerId
+        const frame = send(ev.down, RIGHT_BUTTON_MOD, pt[0], pt[1])
+        if (frame && before !== null && frameDigest(frame) !== before) {
+          lastRightClickConsumed = true
+          rightClickAt = performance.now()
+        }
+        return
+      }
+      lastRightClickConsumed = false
+      rightClickAt = 0
       if (pointer !== null || e.button !== 0 || !e.isPrimary) return
       if (isInputElement(e.target)) {
         if (point(ev.down, e)) send(ev.cancel)
@@ -1625,6 +1763,14 @@ export async function start(opts = {}) {
         if (pt) send(ev.move, 0, pt[0], pt[1])
       }
     })
+    listen(surface, 'contextmenu', e => {
+      if (tornDown || ui.dead || isInputElement(e.target)) return
+      if (lastRightClickConsumed && performance.now() - rightClickAt < 1000) {
+        e.preventDefault()
+      }
+      lastRightClickConsumed = false
+      rightClickAt = 0
+    })
     listen(surface, 'pointerup', onPointerUp)
     listen(surface, 'pointerleave', () => {
       lastPointerPt = null
@@ -1691,7 +1837,8 @@ export async function start(opts = {}) {
         && (!active || activeIn || (captureScroll && isRootTarget(active)))
         && (targetIn || !isInteractiveOutside(e.target))
         && (!active || activeIn || !isInteractiveOutside(active))
-      if (!ownsKeys) { syncKeyMode(); return }
+      const modalEscape = e.key === 'Escape' && !!lastFrame?.modal && isRootTarget(e.target) && !isInteractiveOutside(e.target)
+      if (!ownsKeys && !modalEscape) { syncKeyMode(); return }
       if (e.key === 'Escape') {
         e.preventDefault()
         if (!e.repeat) send(ev.key, e.shiftKey ? 2 : 0, 27)
@@ -1704,7 +1851,7 @@ export async function start(opts = {}) {
         syncKeyMode()
       }
     })
-    listen(window, 'blur', () => { releasePointer(); send(ev.cancel) })
+    listen(window, 'blur', () => { releasePointer(); clearRightPointer(); send(ev.cancel) })
     observer = new ResizeObserver(resize)
     observer.observe(surface)
     listen(window, 'resize', resize)

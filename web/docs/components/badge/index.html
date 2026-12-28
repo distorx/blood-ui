@@ -160,12 +160,14 @@
     border: 0;
     padding: 0 10px;
     font: 13px "Geist", system-ui, sans-serif;
-    color: #18181b;
-    caret-color: #3b82f6;
+    color: var(--input-ink, #18181b);
+    caret-color: var(--input-caret, #3b82f6);
     border-radius: 6px;
     min-width: 0;
     outline: none;
   }
+  :is(#access, #access-overlay) input::placeholder { color: var(--muted-ink, #71717a); opacity: 1 }
+  :is(#access, #access-overlay) input[data-otp="1"] { color: transparent; caret-color: transparent; padding: 0; letter-spacing: 0 }
   :is(#access, #access-overlay).inspect input { box-shadow: inset 0 0 0 1px #3b82f6 }
   :is(#access, #access-overlay) button {
     background: none;

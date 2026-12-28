@@ -24,6 +24,39 @@ BloodUI is free to use. The license is MIT. There is no paid plan.
 - [Radius](/docs/design-system/radius): Corner radius tokens from 0 to 32. Free, open-source design tokens for Blood UI.
 - [Typography](/docs/design-system/typography): Geist type scale and ui.Font constructors. Free, open-source design tokens for Blood UI.
 - [Box](/docs/design-system/box): Reusable ui.Style surface, text, and rule. Free, open-source design tokens for Blood UI.
+- [Alert](/docs/components/alert): Inline callout banner for status and notices. Free, open-source Blood UI component.
+- [Alert Dialog](/docs/components/alert-dialog): Modal confirmation dialog blocking outside clicks. Free, open-source Blood UI component.
+- [Aspect Ratio](/docs/components/aspect-ratio): Clipped media frame locked to a width/height ratio. Free, open-source Blood UI component.
+- [Avatar](/docs/components/avatar): Circular user avatar with initials or icon fallback. Free, open-source Blood UI component.
+- [Breadcrumb](/docs/components/breadcrumb): Hierarchical navigation trail with separators. Free, open-source Blood UI component.
+- [Calendar](/docs/components/calendar): Monthly date grid with month switching controls. Free, open-source Blood UI component.
+- [Checkbox](/docs/components/checkbox): Checkbox row with checked, unchecked, and indeterminate states. Free, open-source Blood UI component.
+- [Combobox](/docs/components/combobox): Searchable select dropdown with live filtering. Free, open-source Blood UI component.
+- [Context Menu](/docs/components/context-menu): Context action region sharing the menu primitive. Free, open-source Blood UI component.
+- [Date Picker](/docs/components/date-picker): Date trigger button paired with an expandable calendar. Free, open-source Blood UI component.
+- [Drawer](/docs/components/drawer): Bottom-anchored slide-up drawer built on Sheet. Free, open-source Blood UI component.
+- [Dropdown Menu](/docs/components/dropdown-menu): Action menu with labels, separators, and shortcuts. Free, open-source Blood UI component.
+- [Empty](/docs/components/empty): Centered empty-state layout with icon and actions. Free, open-source Blood UI component.
+- [Hover Card](/docs/components/hover-card): Rich preview card revealed on hover. Free, open-source Blood UI component.
+- [Input](/docs/components/input): Single-line text field with icon and validation states. Free, open-source Blood UI component.
+- [Input OTP](/docs/components/input-otp): Segmented verification code input display. Free, open-source Blood UI component.
+- [Kbd](/docs/components/kbd): Monospace keyboard keycap and shortcut badges. Free, open-source Blood UI component.
+- [Label](/docs/components/label): Form field label with required and hint variants. Free, open-source Blood UI component.
+- [Pagination](/docs/components/pagination): Previous, next, and numbered page controls. Free, open-source Blood UI component.
+- [Popover](/docs/components/popover): Anchored panel toggled from a trigger button. Free, open-source Blood UI component.
+- [Progress](/docs/components/progress): Determinate horizontal progress bar with label. Free, open-source Blood UI component.
+- [Radio Group](/docs/components/radio-group): Single-select radio option rows. Free, open-source Blood UI component.
+- [Scroll Area](/docs/components/scroll-area): Fixed-height clipped scrollable viewport container. Free, open-source Blood UI component.
+- [Select](/docs/components/select): Dropdown option picker with check indicator. Free, open-source Blood UI component.
+- [Skeleton](/docs/components/skeleton): Muted placeholder blocks for loading layouts. Free, open-source Blood UI component.
+- [Slider](/docs/components/slider): Bounded range slider with step controls. Free, open-source Blood UI component.
+- [Spinner](/docs/components/spinner): Canvas-rendered ring loading indicator. Free, open-source Blood UI component.
+- [Table](/docs/components/table): Bordered data table with header, rows, and caption. Free, open-source Blood UI component.
+- [Tabs](/docs/components/tabs): Segmented tab bar switching panel content. Free, open-source Blood UI component.
+- [Textarea](/docs/components/textarea): Multi-line text field with label and helper text. Free, open-source Blood UI component.
+- [Toggle](/docs/components/toggle): Pressable two-state button with outline variant. Free, open-source Blood UI component.
+- [Toggle Group](/docs/components/toggle-group): Single or multiple selection row of toggle buttons. Free, open-source Blood UI component.
+- [Tooltip](/docs/components/tooltip): Compact inverted hint bubble shown on hover. Free, open-source Blood UI component.
 
 ## Registry
 
@@ -38,6 +71,39 @@ BloodUI is free to use. The license is MIT. There is no paid plan.
 - [Sheet registry](/r/sheet.json): Slide-over drawer anchored to any viewport edge.
 - [Switch registry](/r/switch.json): Toggle row with label and optional hint.
 - [Toast registry](/r/toast.json): Floating notification with status icon and dismiss.
+- [Alert registry](/r/alert.json): Inline callout banner for status and notices.
+- [Alert Dialog registry](/r/alert-dialog.json): Modal confirmation dialog blocking outside clicks.
+- [Aspect Ratio registry](/r/aspect-ratio.json): Clipped media frame locked to a width/height ratio.
+- [Avatar registry](/r/avatar.json): Circular user avatar with initials or icon fallback.
+- [Breadcrumb registry](/r/breadcrumb.json): Hierarchical navigation trail with separators.
+- [Calendar registry](/r/calendar.json): Monthly date grid with month switching controls.
+- [Checkbox registry](/r/checkbox.json): Checkbox row with checked, unchecked, and indeterminate states.
+- [Combobox registry](/r/combobox.json): Searchable select dropdown with live filtering.
+- [Context Menu registry](/r/context-menu.json): Context action region sharing the menu primitive.
+- [Date Picker registry](/r/date-picker.json): Date trigger button paired with an expandable calendar.
+- [Drawer registry](/r/drawer.json): Bottom-anchored slide-up drawer built on Sheet.
+- [Dropdown Menu registry](/r/dropdown-menu.json): Action menu with labels, separators, and shortcuts.
+- [Empty registry](/r/empty.json): Centered empty-state layout with icon and actions.
+- [Hover Card registry](/r/hover-card.json): Rich preview card revealed on hover.
+- [Input registry](/r/input.json): Single-line text field with icon and validation states.
+- [Input OTP registry](/r/input-otp.json): Segmented verification code input display.
+- [Kbd registry](/r/kbd.json): Monospace keyboard keycap and shortcut badges.
+- [Label registry](/r/label.json): Form field label with required and hint variants.
+- [Pagination registry](/r/pagination.json): Previous, next, and numbered page controls.
+- [Popover registry](/r/popover.json): Anchored panel toggled from a trigger button.
+- [Progress registry](/r/progress.json): Determinate horizontal progress bar with label.
+- [Radio Group registry](/r/radio-group.json): Single-select radio option rows.
+- [Scroll Area registry](/r/scroll-area.json): Fixed-height clipped scrollable viewport container.
+- [Select registry](/r/select.json): Dropdown option picker with check indicator.
+- [Skeleton registry](/r/skeleton.json): Muted placeholder blocks for loading layouts.
+- [Slider registry](/r/slider.json): Bounded range slider with step controls.
+- [Spinner registry](/r/spinner.json): Canvas-rendered ring loading indicator.
+- [Table registry](/r/table.json): Bordered data table with header, rows, and caption.
+- [Tabs registry](/r/tabs.json): Segmented tab bar switching panel content.
+- [Textarea registry](/r/textarea.json): Multi-line text field with label and helper text.
+- [Toggle registry](/r/toggle.json): Pressable two-state button with outline variant.
+- [Toggle Group registry](/r/toggle-group.json): Single or multiple selection row of toggle buttons.
+- [Tooltip registry](/r/tooltip.json): Compact inverted hint bubble shown on hover.
 - [Icon registry](/r/icon.json): 24x24 Lucide vector stroke icon set.
 
 ## Questions
@@ -56,7 +122,7 @@ Yes. BloodUI is open source under the MIT license. The code lives at https://git
 
 ### What UI components does BloodUI include?
 
-BloodUI includes Accordion, Badge, Button, Card, Dialog, Divider, Icon, Sheet, Switch, and Toast, plus theme, spacing, radius, typography, and box tokens.
+BloodUI includes 42 components: Accordion, Alert, Alert Dialog, Aspect Ratio, Avatar, Badge, Breadcrumb, Button, Calendar, Card, Checkbox, Combobox, Context Menu, Date Picker, Dialog, Divider, Drawer, Dropdown Menu, Empty, Hover Card, Input, Input OTP, Kbd, Label, Pagination, Popover, Progress, Radio Group, Scroll Area, Select, Sheet, Skeleton, Slider, Spinner, Switch, Table, Tabs, Textarea, Toast, Toggle, Toggle Group, and Tooltip, plus theme, spacing, radius, typography, and box tokens.
 
 ### Is BloodUI agent-first?
 

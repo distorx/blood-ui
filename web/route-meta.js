@@ -95,5 +95,203 @@ export const ROUTES = [
     "path": "/docs/design-system/box",
     "title": "Box — BloodUI design system",
     "description": "Reusable ui.Style surface, text, and rule. Free, open-source design tokens for Blood UI."
+  },
+  {
+    "code": 17,
+    "path": "/docs/components/alert",
+    "title": "Alert — Free Blood UI component | BloodUI",
+    "description": "Inline callout banner for status and notices. Free, open-source Blood UI component."
+  },
+  {
+    "code": 18,
+    "path": "/docs/components/alert-dialog",
+    "title": "Alert Dialog — Free Blood UI component | BloodUI",
+    "description": "Modal confirmation dialog blocking outside clicks. Free, open-source Blood UI component."
+  },
+  {
+    "code": 19,
+    "path": "/docs/components/aspect-ratio",
+    "title": "Aspect Ratio — Free Blood UI component | BloodUI",
+    "description": "Clipped media frame locked to a width/height ratio. Free, open-source Blood UI component."
+  },
+  {
+    "code": 20,
+    "path": "/docs/components/avatar",
+    "title": "Avatar — Free Blood UI component | BloodUI",
+    "description": "Circular user avatar with initials or icon fallback. Free, open-source Blood UI component."
+  },
+  {
+    "code": 21,
+    "path": "/docs/components/breadcrumb",
+    "title": "Breadcrumb — Free Blood UI component | BloodUI",
+    "description": "Hierarchical navigation trail with separators. Free, open-source Blood UI component."
+  },
+  {
+    "code": 22,
+    "path": "/docs/components/calendar",
+    "title": "Calendar — Free Blood UI component | BloodUI",
+    "description": "Monthly date grid with month switching controls. Free, open-source Blood UI component."
+  },
+  {
+    "code": 24,
+    "path": "/docs/components/checkbox",
+    "title": "Checkbox — Free Blood UI component | BloodUI",
+    "description": "Checkbox row with checked, unchecked, and indeterminate states. Free, open-source Blood UI component."
+  },
+  {
+    "code": 26,
+    "path": "/docs/components/combobox",
+    "title": "Combobox — Free Blood UI component | BloodUI",
+    "description": "Searchable select dropdown with live filtering. Free, open-source Blood UI component."
+  },
+  {
+    "code": 28,
+    "path": "/docs/components/context-menu",
+    "title": "Context Menu — Free Blood UI component | BloodUI",
+    "description": "Context action region sharing the menu primitive. Free, open-source Blood UI component."
+  },
+  {
+    "code": 29,
+    "path": "/docs/components/date-picker",
+    "title": "Date Picker — Free Blood UI component | BloodUI",
+    "description": "Date trigger button paired with an expandable calendar. Free, open-source Blood UI component."
+  },
+  {
+    "code": 30,
+    "path": "/docs/components/drawer",
+    "title": "Drawer — Free Blood UI component | BloodUI",
+    "description": "Bottom-anchored slide-up drawer built on Sheet. Free, open-source Blood UI component."
+  },
+  {
+    "code": 31,
+    "path": "/docs/components/dropdown-menu",
+    "title": "Dropdown Menu — Free Blood UI component | BloodUI",
+    "description": "Action menu with labels, separators, and shortcuts. Free, open-source Blood UI component."
+  },
+  {
+    "code": 32,
+    "path": "/docs/components/empty",
+    "title": "Empty — Free Blood UI component | BloodUI",
+    "description": "Centered empty-state layout with icon and actions. Free, open-source Blood UI component."
+  },
+  {
+    "code": 33,
+    "path": "/docs/components/hover-card",
+    "title": "Hover Card — Free Blood UI component | BloodUI",
+    "description": "Rich preview card revealed on hover. Free, open-source Blood UI component."
+  },
+  {
+    "code": 35,
+    "path": "/docs/components/input",
+    "title": "Input — Free Blood UI component | BloodUI",
+    "description": "Single-line text field with icon and validation states. Free, open-source Blood UI component."
+  },
+  {
+    "code": 36,
+    "path": "/docs/components/input-otp",
+    "title": "Input OTP — Free Blood UI component | BloodUI",
+    "description": "Segmented verification code input display. Free, open-source Blood UI component."
+  },
+  {
+    "code": 37,
+    "path": "/docs/components/kbd",
+    "title": "Kbd — Free Blood UI component | BloodUI",
+    "description": "Monospace keyboard keycap and shortcut badges. Free, open-source Blood UI component."
+  },
+  {
+    "code": 38,
+    "path": "/docs/components/label",
+    "title": "Label — Free Blood UI component | BloodUI",
+    "description": "Form field label with required and hint variants. Free, open-source Blood UI component."
+  },
+  {
+    "code": 39,
+    "path": "/docs/components/pagination",
+    "title": "Pagination — Free Blood UI component | BloodUI",
+    "description": "Previous, next, and numbered page controls. Free, open-source Blood UI component."
+  },
+  {
+    "code": 40,
+    "path": "/docs/components/popover",
+    "title": "Popover — Free Blood UI component | BloodUI",
+    "description": "Anchored panel toggled from a trigger button. Free, open-source Blood UI component."
+  },
+  {
+    "code": 41,
+    "path": "/docs/components/progress",
+    "title": "Progress — Free Blood UI component | BloodUI",
+    "description": "Determinate horizontal progress bar with label. Free, open-source Blood UI component."
+  },
+  {
+    "code": 42,
+    "path": "/docs/components/radio-group",
+    "title": "Radio Group — Free Blood UI component | BloodUI",
+    "description": "Single-select radio option rows. Free, open-source Blood UI component."
+  },
+  {
+    "code": 43,
+    "path": "/docs/components/scroll-area",
+    "title": "Scroll Area — Free Blood UI component | BloodUI",
+    "description": "Fixed-height clipped scrollable viewport container. Free, open-source Blood UI component."
+  },
+  {
+    "code": 44,
+    "path": "/docs/components/select",
+    "title": "Select — Free Blood UI component | BloodUI",
+    "description": "Dropdown option picker with check indicator. Free, open-source Blood UI component."
+  },
+  {
+    "code": 45,
+    "path": "/docs/components/skeleton",
+    "title": "Skeleton — Free Blood UI component | BloodUI",
+    "description": "Muted placeholder blocks for loading layouts. Free, open-source Blood UI component."
+  },
+  {
+    "code": 46,
+    "path": "/docs/components/slider",
+    "title": "Slider — Free Blood UI component | BloodUI",
+    "description": "Bounded range slider with step controls. Free, open-source Blood UI component."
+  },
+  {
+    "code": 47,
+    "path": "/docs/components/spinner",
+    "title": "Spinner — Free Blood UI component | BloodUI",
+    "description": "Canvas-rendered ring loading indicator. Free, open-source Blood UI component."
+  },
+  {
+    "code": 48,
+    "path": "/docs/components/table",
+    "title": "Table — Free Blood UI component | BloodUI",
+    "description": "Bordered data table with header, rows, and caption. Free, open-source Blood UI component."
+  },
+  {
+    "code": 49,
+    "path": "/docs/components/tabs",
+    "title": "Tabs — Free Blood UI component | BloodUI",
+    "description": "Segmented tab bar switching panel content. Free, open-source Blood UI component."
+  },
+  {
+    "code": 50,
+    "path": "/docs/components/textarea",
+    "title": "Textarea — Free Blood UI component | BloodUI",
+    "description": "Multi-line text field with label and helper text. Free, open-source Blood UI component."
+  },
+  {
+    "code": 51,
+    "path": "/docs/components/toggle",
+    "title": "Toggle — Free Blood UI component | BloodUI",
+    "description": "Pressable two-state button with outline variant. Free, open-source Blood UI component."
+  },
+  {
+    "code": 52,
+    "path": "/docs/components/toggle-group",
+    "title": "Toggle Group — Free Blood UI component | BloodUI",
+    "description": "Single or multiple selection row of toggle buttons. Free, open-source Blood UI component."
+  },
+  {
+    "code": 53,
+    "path": "/docs/components/tooltip",
+    "title": "Tooltip — Free Blood UI component | BloodUI",
+    "description": "Compact inverted hint bubble shown on hover. Free, open-source Blood UI component."
   }
 ]

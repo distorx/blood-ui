@@ -2,7 +2,10 @@
   "name": "BloodUI",
   "repo": "https://github.com/withden/blood-ui",
   "license": "https://opensource.org/licenses/MIT",
-  "author": { "name": "Den", "url": "https://withden.dev" },
+  "author": {
+    "name": "Den",
+    "url": "https://withden.dev"
+  },
   "keywords": "free, ui-components, ui, open-source, blood, agent-first, BloodUI",
   "lead": "BloodUI is a free, open-source UI component library for the Blood programming language. Copy the components into your project and change the source. The license is MIT.",
   "agent_lead": "BloodUI is agent-first. A coding agent reads /AGENT.md, fetches a registry manifest, and follows its file list to add UI component source to a Blood project.",
@@ -22,7 +25,7 @@
     },
     {
       "question": "What UI components does BloodUI include?",
-      "answer": "BloodUI includes Accordion, Badge, Button, Card, Dialog, Divider, Icon, Sheet, Switch, and Toast, plus theme, spacing, radius, typography, and box tokens."
+      "answer": "BloodUI includes 42 components: Accordion, Alert, Alert Dialog, Aspect Ratio, Avatar, Badge, Breadcrumb, Button, Calendar, Card, Checkbox, Combobox, Context Menu, Date Picker, Dialog, Divider, Drawer, Dropdown Menu, Empty, Hover Card, Input, Input OTP, Kbd, Label, Pagination, Popover, Progress, Radio Group, Scroll Area, Select, Sheet, Skeleton, Slider, Spinner, Switch, Table, Tabs, Textarea, Toast, Toggle, Toggle Group, and Tooltip, plus theme, spacing, radius, typography, and box tokens."
     },
     {
       "question": "Is BloodUI agent-first?",
@@ -43,7 +46,7 @@
       "path": "/",
       "kind": "home",
       "h1": "BloodUI",
-      "title": "BloodUI — Free open-source UI components for Blood",
+      "title": "BloodUI \u2014 Free open-source UI components for Blood",
       "description": "Free, open-source UI components for Blood. Agent-first: copy a component into your project or hand the registry to a coding agent. MIT licensed."
     },
     {
@@ -51,7 +54,7 @@
       "path": "/docs",
       "kind": "docs",
       "h1": "Introduction",
-      "title": "BloodUI Docs — Free agent-first UI components",
+      "title": "BloodUI Docs \u2014 Free agent-first UI components",
       "description": "Docs for BloodUI, a free and open-source UI component library for Blood. Install components yourself or with a coding agent."
     },
     {
@@ -61,7 +64,7 @@
       "h1": "Accordion",
       "registry": "/r/accordion.json",
       "summary": "Collapsible sections built on headless primitives.",
-      "title": "Accordion — Free Blood UI component | BloodUI",
+      "title": "Accordion \u2014 Free Blood UI component | BloodUI",
       "description": "Collapsible sections built on headless primitives. Free, open-source Blood UI component."
     },
     {
@@ -71,7 +74,7 @@
       "h1": "Badge",
       "registry": "/r/badge.json",
       "summary": "Compact pill label for statuses and tags.",
-      "title": "Badge — Free Blood UI component | BloodUI",
+      "title": "Badge \u2014 Free Blood UI component | BloodUI",
       "description": "Compact pill label for statuses and tags. Free, open-source Blood UI component."
     },
     {
@@ -81,7 +84,7 @@
       "h1": "Button",
       "registry": "/r/button.json",
       "summary": "Themed button with variants, sizes, and icons.",
-      "title": "Button — Free Blood UI component | BloodUI",
+      "title": "Button \u2014 Free Blood UI component | BloodUI",
       "description": "Themed button with variants, sizes, and icons. Free, open-source Blood UI component."
     },
     {
@@ -91,7 +94,7 @@
       "h1": "Card",
       "registry": "/r/card.json",
       "summary": "Bordered container with header and content.",
-      "title": "Card — Free Blood UI component | BloodUI",
+      "title": "Card \u2014 Free Blood UI component | BloodUI",
       "description": "Bordered container with header and content. Free, open-source Blood UI component."
     },
     {
@@ -101,7 +104,7 @@
       "h1": "Dialog",
       "registry": "/r/dialog.json",
       "summary": "Modal overlay built on headless primitives.",
-      "title": "Dialog — Free Blood UI component | BloodUI",
+      "title": "Dialog \u2014 Free Blood UI component | BloodUI",
       "description": "Modal overlay built on headless primitives. Free, open-source Blood UI component."
     },
     {
@@ -111,7 +114,7 @@
       "h1": "Divider",
       "registry": "/r/divider.json",
       "summary": "1pt horizontal rule with optional label.",
-      "title": "Divider — Free Blood UI component | BloodUI",
+      "title": "Divider \u2014 Free Blood UI component | BloodUI",
       "description": "1pt horizontal rule with an optional label. Free, open-source Blood UI component."
     },
     {
@@ -121,7 +124,7 @@
       "h1": "Sheet",
       "registry": "/r/sheet.json",
       "summary": "Slide-over drawer anchored to any viewport edge.",
-      "title": "Sheet — Free Blood UI component | BloodUI",
+      "title": "Sheet \u2014 Free Blood UI component | BloodUI",
       "description": "Slide-over drawer anchored to any viewport edge. Free, open-source Blood UI component."
     },
     {
@@ -131,7 +134,7 @@
       "h1": "Switch",
       "registry": "/r/switch.json",
       "summary": "Toggle row with label and optional hint.",
-      "title": "Switch — Free Blood UI component | BloodUI",
+      "title": "Switch \u2014 Free Blood UI component | BloodUI",
       "description": "Toggle row with a label and an optional hint. Free, open-source Blood UI component."
     },
     {
@@ -141,7 +144,7 @@
       "h1": "Toast",
       "registry": "/r/toast.json",
       "summary": "Floating notification with status icon and dismiss.",
-      "title": "Toast — Free Blood UI component | BloodUI",
+      "title": "Toast \u2014 Free Blood UI component | BloodUI",
       "description": "Floating notification with a status icon and dismiss. Free, open-source Blood UI component."
     },
     {
@@ -150,7 +153,7 @@
       "kind": "tokens",
       "h1": "Theme",
       "summary": "Semantic zinc color tokens for Light and Dark.",
-      "title": "Theme — BloodUI design system",
+      "title": "Theme \u2014 BloodUI design system",
       "description": "Semantic zinc color tokens for Light and Dark. Free, open-source design tokens for Blood UI."
     },
     {
@@ -159,7 +162,7 @@
       "kind": "tokens",
       "h1": "Spacing",
       "summary": "4pt spacing scale and ui.Insets helpers.",
-      "title": "Spacing — BloodUI design system",
+      "title": "Spacing \u2014 BloodUI design system",
       "description": "4pt spacing scale and ui.Insets helpers. Free, open-source design tokens for Blood UI."
     },
     {
@@ -168,7 +171,7 @@
       "kind": "tokens",
       "h1": "Radius",
       "summary": "Corner radius tokens and 0..=32 refinement.",
-      "title": "Radius — BloodUI design system",
+      "title": "Radius \u2014 BloodUI design system",
       "description": "Corner radius tokens from 0 to 32. Free, open-source design tokens for Blood UI."
     },
     {
@@ -177,7 +180,7 @@
       "kind": "tokens",
       "h1": "Typography",
       "summary": "Geist type scale and ui.Font constructors.",
-      "title": "Typography — BloodUI design system",
+      "title": "Typography \u2014 BloodUI design system",
       "description": "Geist type scale and ui.Font constructors. Free, open-source design tokens for Blood UI."
     },
     {
@@ -186,8 +189,338 @@
       "kind": "tokens",
       "h1": "Box",
       "summary": "Reusable ui.Style surface, text, and rule.",
-      "title": "Box — BloodUI design system",
+      "title": "Box \u2014 BloodUI design system",
       "description": "Reusable ui.Style surface, text, and rule. Free, open-source design tokens for Blood UI."
+    },
+    {
+      "code": 17,
+      "path": "/docs/components/alert",
+      "kind": "component",
+      "h1": "Alert",
+      "registry": "/r/alert.json",
+      "summary": "Inline callout banner for status and notices.",
+      "title": "Alert \u2014 Free Blood UI component | BloodUI",
+      "description": "Inline callout banner for status and notices. Free, open-source Blood UI component."
+    },
+    {
+      "code": 18,
+      "path": "/docs/components/alert-dialog",
+      "kind": "component",
+      "h1": "Alert Dialog",
+      "registry": "/r/alert-dialog.json",
+      "summary": "Modal confirmation dialog blocking outside clicks.",
+      "title": "Alert Dialog \u2014 Free Blood UI component | BloodUI",
+      "description": "Modal confirmation dialog blocking outside clicks. Free, open-source Blood UI component."
+    },
+    {
+      "code": 19,
+      "path": "/docs/components/aspect-ratio",
+      "kind": "component",
+      "h1": "Aspect Ratio",
+      "registry": "/r/aspect-ratio.json",
+      "summary": "Clipped media frame locked to a width/height ratio.",
+      "title": "Aspect Ratio \u2014 Free Blood UI component | BloodUI",
+      "description": "Clipped media frame locked to a width/height ratio. Free, open-source Blood UI component."
+    },
+    {
+      "code": 20,
+      "path": "/docs/components/avatar",
+      "kind": "component",
+      "h1": "Avatar",
+      "registry": "/r/avatar.json",
+      "summary": "Circular user avatar with initials or icon fallback.",
+      "title": "Avatar \u2014 Free Blood UI component | BloodUI",
+      "description": "Circular user avatar with initials or icon fallback. Free, open-source Blood UI component."
+    },
+    {
+      "code": 21,
+      "path": "/docs/components/breadcrumb",
+      "kind": "component",
+      "h1": "Breadcrumb",
+      "registry": "/r/breadcrumb.json",
+      "summary": "Hierarchical navigation trail with separators.",
+      "title": "Breadcrumb \u2014 Free Blood UI component | BloodUI",
+      "description": "Hierarchical navigation trail with separators. Free, open-source Blood UI component."
+    },
+    {
+      "code": 22,
+      "path": "/docs/components/calendar",
+      "kind": "component",
+      "h1": "Calendar",
+      "registry": "/r/calendar.json",
+      "summary": "Monthly date grid with month switching controls.",
+      "title": "Calendar \u2014 Free Blood UI component | BloodUI",
+      "description": "Monthly date grid with month switching controls. Free, open-source Blood UI component."
+    },
+    {
+      "code": 24,
+      "path": "/docs/components/checkbox",
+      "kind": "component",
+      "h1": "Checkbox",
+      "registry": "/r/checkbox.json",
+      "summary": "Checkbox row with checked, unchecked, and indeterminate states.",
+      "title": "Checkbox \u2014 Free Blood UI component | BloodUI",
+      "description": "Checkbox row with checked, unchecked, and indeterminate states. Free, open-source Blood UI component."
+    },
+    {
+      "code": 26,
+      "path": "/docs/components/combobox",
+      "kind": "component",
+      "h1": "Combobox",
+      "registry": "/r/combobox.json",
+      "summary": "Searchable select dropdown with live filtering.",
+      "title": "Combobox \u2014 Free Blood UI component | BloodUI",
+      "description": "Searchable select dropdown with live filtering. Free, open-source Blood UI component."
+    },
+    {
+      "code": 28,
+      "path": "/docs/components/context-menu",
+      "kind": "component",
+      "h1": "Context Menu",
+      "registry": "/r/context-menu.json",
+      "summary": "Context action region sharing the menu primitive.",
+      "title": "Context Menu \u2014 Free Blood UI component | BloodUI",
+      "description": "Context action region sharing the menu primitive. Free, open-source Blood UI component."
+    },
+    {
+      "code": 29,
+      "path": "/docs/components/date-picker",
+      "kind": "component",
+      "h1": "Date Picker",
+      "registry": "/r/date-picker.json",
+      "summary": "Date trigger button paired with an expandable calendar.",
+      "title": "Date Picker \u2014 Free Blood UI component | BloodUI",
+      "description": "Date trigger button paired with an expandable calendar. Free, open-source Blood UI component."
+    },
+    {
+      "code": 30,
+      "path": "/docs/components/drawer",
+      "kind": "component",
+      "h1": "Drawer",
+      "registry": "/r/drawer.json",
+      "summary": "Bottom-anchored slide-up drawer built on Sheet.",
+      "title": "Drawer \u2014 Free Blood UI component | BloodUI",
+      "description": "Bottom-anchored slide-up drawer built on Sheet. Free, open-source Blood UI component."
+    },
+    {
+      "code": 31,
+      "path": "/docs/components/dropdown-menu",
+      "kind": "component",
+      "h1": "Dropdown Menu",
+      "registry": "/r/dropdown-menu.json",
+      "summary": "Action menu with labels, separators, and shortcuts.",
+      "title": "Dropdown Menu \u2014 Free Blood UI component | BloodUI",
+      "description": "Action menu with labels, separators, and shortcuts. Free, open-source Blood UI component."
+    },
+    {
+      "code": 32,
+      "path": "/docs/components/empty",
+      "kind": "component",
+      "h1": "Empty",
+      "registry": "/r/empty.json",
+      "summary": "Centered empty-state layout with icon and actions.",
+      "title": "Empty \u2014 Free Blood UI component | BloodUI",
+      "description": "Centered empty-state layout with icon and actions. Free, open-source Blood UI component."
+    },
+    {
+      "code": 33,
+      "path": "/docs/components/hover-card",
+      "kind": "component",
+      "h1": "Hover Card",
+      "registry": "/r/hover-card.json",
+      "summary": "Rich preview card revealed on hover.",
+      "title": "Hover Card \u2014 Free Blood UI component | BloodUI",
+      "description": "Rich preview card revealed on hover. Free, open-source Blood UI component."
+    },
+    {
+      "code": 35,
+      "path": "/docs/components/input",
+      "kind": "component",
+      "h1": "Input",
+      "registry": "/r/input.json",
+      "summary": "Single-line text field with icon and validation states.",
+      "title": "Input \u2014 Free Blood UI component | BloodUI",
+      "description": "Single-line text field with icon and validation states. Free, open-source Blood UI component."
+    },
+    {
+      "code": 36,
+      "path": "/docs/components/input-otp",
+      "kind": "component",
+      "h1": "Input OTP",
+      "registry": "/r/input-otp.json",
+      "summary": "Segmented verification code input display.",
+      "title": "Input OTP \u2014 Free Blood UI component | BloodUI",
+      "description": "Segmented verification code input display. Free, open-source Blood UI component."
+    },
+    {
+      "code": 37,
+      "path": "/docs/components/kbd",
+      "kind": "component",
+      "h1": "Kbd",
+      "registry": "/r/kbd.json",
+      "summary": "Monospace keyboard keycap and shortcut badges.",
+      "title": "Kbd \u2014 Free Blood UI component | BloodUI",
+      "description": "Monospace keyboard keycap and shortcut badges. Free, open-source Blood UI component."
+    },
+    {
+      "code": 38,
+      "path": "/docs/components/label",
+      "kind": "component",
+      "h1": "Label",
+      "registry": "/r/label.json",
+      "summary": "Form field label with required and hint variants.",
+      "title": "Label \u2014 Free Blood UI component | BloodUI",
+      "description": "Form field label with required and hint variants. Free, open-source Blood UI component."
+    },
+    {
+      "code": 39,
+      "path": "/docs/components/pagination",
+      "kind": "component",
+      "h1": "Pagination",
+      "registry": "/r/pagination.json",
+      "summary": "Previous, next, and numbered page controls.",
+      "title": "Pagination \u2014 Free Blood UI component | BloodUI",
+      "description": "Previous, next, and numbered page controls. Free, open-source Blood UI component."
+    },
+    {
+      "code": 40,
+      "path": "/docs/components/popover",
+      "kind": "component",
+      "h1": "Popover",
+      "registry": "/r/popover.json",
+      "summary": "Anchored panel toggled from a trigger button.",
+      "title": "Popover \u2014 Free Blood UI component | BloodUI",
+      "description": "Anchored panel toggled from a trigger button. Free, open-source Blood UI component."
+    },
+    {
+      "code": 41,
+      "path": "/docs/components/progress",
+      "kind": "component",
+      "h1": "Progress",
+      "registry": "/r/progress.json",
+      "summary": "Determinate horizontal progress bar with label.",
+      "title": "Progress \u2014 Free Blood UI component | BloodUI",
+      "description": "Determinate horizontal progress bar with label. Free, open-source Blood UI component."
+    },
+    {
+      "code": 42,
+      "path": "/docs/components/radio-group",
+      "kind": "component",
+      "h1": "Radio Group",
+      "registry": "/r/radio-group.json",
+      "summary": "Single-select radio option rows.",
+      "title": "Radio Group \u2014 Free Blood UI component | BloodUI",
+      "description": "Single-select radio option rows. Free, open-source Blood UI component."
+    },
+    {
+      "code": 43,
+      "path": "/docs/components/scroll-area",
+      "kind": "component",
+      "h1": "Scroll Area",
+      "registry": "/r/scroll-area.json",
+      "summary": "Fixed-height clipped scrollable viewport container.",
+      "title": "Scroll Area \u2014 Free Blood UI component | BloodUI",
+      "description": "Fixed-height clipped scrollable viewport container. Free, open-source Blood UI component."
+    },
+    {
+      "code": 44,
+      "path": "/docs/components/select",
+      "kind": "component",
+      "h1": "Select",
+      "registry": "/r/select.json",
+      "summary": "Dropdown option picker with check indicator.",
+      "title": "Select \u2014 Free Blood UI component | BloodUI",
+      "description": "Dropdown option picker with check indicator. Free, open-source Blood UI component."
+    },
+    {
+      "code": 45,
+      "path": "/docs/components/skeleton",
+      "kind": "component",
+      "h1": "Skeleton",
+      "registry": "/r/skeleton.json",
+      "summary": "Muted placeholder blocks for loading layouts.",
+      "title": "Skeleton \u2014 Free Blood UI component | BloodUI",
+      "description": "Muted placeholder blocks for loading layouts. Free, open-source Blood UI component."
+    },
+    {
+      "code": 46,
+      "path": "/docs/components/slider",
+      "kind": "component",
+      "h1": "Slider",
+      "registry": "/r/slider.json",
+      "summary": "Bounded range slider with step controls.",
+      "title": "Slider \u2014 Free Blood UI component | BloodUI",
+      "description": "Bounded range slider with step controls. Free, open-source Blood UI component."
+    },
+    {
+      "code": 47,
+      "path": "/docs/components/spinner",
+      "kind": "component",
+      "h1": "Spinner",
+      "registry": "/r/spinner.json",
+      "summary": "Canvas-rendered ring loading indicator.",
+      "title": "Spinner \u2014 Free Blood UI component | BloodUI",
+      "description": "Canvas-rendered ring loading indicator. Free, open-source Blood UI component."
+    },
+    {
+      "code": 48,
+      "path": "/docs/components/table",
+      "kind": "component",
+      "h1": "Table",
+      "registry": "/r/table.json",
+      "summary": "Bordered data table with header, rows, and caption.",
+      "title": "Table \u2014 Free Blood UI component | BloodUI",
+      "description": "Bordered data table with header, rows, and caption. Free, open-source Blood UI component."
+    },
+    {
+      "code": 49,
+      "path": "/docs/components/tabs",
+      "kind": "component",
+      "h1": "Tabs",
+      "registry": "/r/tabs.json",
+      "summary": "Segmented tab bar switching panel content.",
+      "title": "Tabs \u2014 Free Blood UI component | BloodUI",
+      "description": "Segmented tab bar switching panel content. Free, open-source Blood UI component."
+    },
+    {
+      "code": 50,
+      "path": "/docs/components/textarea",
+      "kind": "component",
+      "h1": "Textarea",
+      "registry": "/r/textarea.json",
+      "summary": "Multi-line text field with label and helper text.",
+      "title": "Textarea \u2014 Free Blood UI component | BloodUI",
+      "description": "Multi-line text field with label and helper text. Free, open-source Blood UI component."
+    },
+    {
+      "code": 51,
+      "path": "/docs/components/toggle",
+      "kind": "component",
+      "h1": "Toggle",
+      "registry": "/r/toggle.json",
+      "summary": "Pressable two-state button with outline variant.",
+      "title": "Toggle \u2014 Free Blood UI component | BloodUI",
+      "description": "Pressable two-state button with outline variant. Free, open-source Blood UI component."
+    },
+    {
+      "code": 52,
+      "path": "/docs/components/toggle-group",
+      "kind": "component",
+      "h1": "Toggle Group",
+      "registry": "/r/toggle-group.json",
+      "summary": "Single or multiple selection row of toggle buttons.",
+      "title": "Toggle Group \u2014 Free Blood UI component | BloodUI",
+      "description": "Single or multiple selection row of toggle buttons. Free, open-source Blood UI component."
+    },
+    {
+      "code": 53,
+      "path": "/docs/components/tooltip",
+      "kind": "component",
+      "h1": "Tooltip",
+      "registry": "/r/tooltip.json",
+      "summary": "Compact inverted hint bubble shown on hover.",
+      "title": "Tooltip \u2014 Free Blood UI component | BloodUI",
+      "description": "Compact inverted hint bubble shown on hover. Free, open-source Blood UI component."
     }
   ],
   "catalog_only": [
