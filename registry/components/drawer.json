@@ -1,0 +1,12 @@
+{
+  "name": "drawer",
+  "title": "Drawer",
+  "description": "Bottom-anchored slide-up drawer built on Sheet.",
+  "dependencies": [
+    "sheet"
+  ],
+  "files": [
+    "src/components/drawer/drawer.blood",
+    "src/components/drawer/styles.blood"
+  ]
+}

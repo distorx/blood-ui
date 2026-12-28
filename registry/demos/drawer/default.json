@@ -1,0 +1,14 @@
+{
+  "name": "drawer-default",
+  "title": "Drawer Default",
+  "description": "Default interactive example for Drawer.",
+  "dependencies": [
+    "drawer",
+    "button",
+    "card"
+  ],
+  "files": [
+    "src/demo/drawer/default.blood",
+    "src/demo/helpers.blood"
+  ]
+}
