@@ -30,6 +30,17 @@ pub enum LucideIcon {
     Layers
     ChevronDown
     ChevronUp
+    ChevronLeft
+    ChevronRight
+    ChevronsUpDown
+    Minus
+    Info
+    AlertTriangle
+    CircleCheck
+    Calendar
+    MoreHorizontal
+    Inbox
+    Loader
     Menu
 }
 
@@ -55,6 +66,17 @@ pub fn name(ic: LucideIcon) -> str {
         LucideIcon.Layers => "layers"
         LucideIcon.ChevronDown => "chevron-down"
         LucideIcon.ChevronUp => "chevron-up"
+        LucideIcon.ChevronLeft => "chevron-left"
+        LucideIcon.ChevronRight => "chevron-right"
+        LucideIcon.ChevronsUpDown => "chevrons-up-down"
+        LucideIcon.Minus => "minus"
+        LucideIcon.Info => "info"
+        LucideIcon.AlertTriangle => "alert-triangle"
+        LucideIcon.CircleCheck => "circle-check"
+        LucideIcon.Calendar => "calendar"
+        LucideIcon.MoreHorizontal => "more-horizontal"
+        LucideIcon.Inbox => "inbox"
+        LucideIcon.Loader => "loader"
         LucideIcon.Menu => "menu"
     }
 }
@@ -261,6 +283,76 @@ pub fn paint(mut c: ui.canvas.Ctx, ic: LucideIcon, size: f32, color: ui.Color, s
         LucideIcon.ChevronUp => {
             c.line(pt(18.0, 15.0, size), pt(12.0, 9.0, size), st)
             c.line(pt(12.0, 9.0, size), pt(6.0, 15.0, size), st)
+        }
+        LucideIcon.ChevronLeft => {
+            c.line(pt(15.0, 18.0, size), pt(9.0, 12.0, size), st)
+            c.line(pt(9.0, 12.0, size), pt(15.0, 6.0, size), st)
+        }
+        LucideIcon.ChevronRight => {
+            c.line(pt(9.0, 18.0, size), pt(15.0, 12.0, size), st)
+            c.line(pt(15.0, 12.0, size), pt(9.0, 6.0, size), st)
+        }
+        LucideIcon.ChevronsUpDown => {
+            c.line(pt(7.0, 15.0, size), pt(12.0, 20.0, size), st)
+            c.line(pt(12.0, 20.0, size), pt(17.0, 15.0, size), st)
+            c.line(pt(7.0, 9.0, size), pt(12.0, 4.0, size), st)
+            c.line(pt(12.0, 4.0, size), pt(17.0, 9.0, size), st)
+        }
+        LucideIcon.Minus => {
+            c.line(pt(5.0, 12.0, size), pt(19.0, 12.0, size), st)
+        }
+        LucideIcon.Info => {
+            c.arc(pt(12.0, 12.0, size), 10.0 * s, 0.0, TAU, st)
+            c.line(pt(12.0, 16.0, size), pt(12.0, 12.0, size), st)
+            c.line(pt(12.0, 8.0, size), pt(12.01, 8.0, size), st)
+        }
+        LucideIcon.AlertTriangle => {
+            c.line(pt(12.0, 3.2, size), pt(21.4, 19.6, size), st)
+            c.line(pt(21.4, 19.6, size), pt(2.6, 19.6, size), st)
+            c.line(pt(2.6, 19.6, size), pt(12.0, 3.2, size), st)
+            c.line(pt(12.0, 9.0, size), pt(12.0, 13.0, size), st)
+            c.line(pt(12.0, 16.5, size), pt(12.01, 16.5, size), st)
+        }
+        LucideIcon.CircleCheck => {
+            c.arc(pt(12.0, 12.0, size), 10.0 * s, 0.0, TAU, st)
+            c.line(pt(9.0, 12.0, size), pt(11.0, 14.0, size), st)
+            c.line(pt(11.0, 14.0, size), pt(15.0, 10.0, size), st)
+        }
+        LucideIcon.Calendar => {
+            rounded_rect(mut c, 3.0, 4.0, 18.0, 18.0, 2.0, size, st)
+            c.line(pt(16.0, 2.0, size), pt(16.0, 6.0, size), st)
+            c.line(pt(8.0, 2.0, size), pt(8.0, 6.0, size), st)
+            c.line(pt(3.0, 10.0, size), pt(21.0, 10.0, size), st)
+        }
+        LucideIcon.MoreHorizontal => {
+            c.arc(pt(5.0, 12.0, size), 1.0 * s, 0.0, TAU, st)
+            c.arc(pt(12.0, 12.0, size), 1.0 * s, 0.0, TAU, st)
+            c.arc(pt(19.0, 12.0, size), 1.0 * s, 0.0, TAU, st)
+        }
+        LucideIcon.Inbox => {
+            c.line(pt(2.0, 12.0, size), pt(8.0, 12.0, size), st)
+            c.line(pt(8.0, 12.0, size), pt(10.0, 15.0, size), st)
+            c.line(pt(10.0, 15.0, size), pt(14.0, 15.0, size), st)
+            c.line(pt(14.0, 15.0, size), pt(16.0, 12.0, size), st)
+            c.line(pt(16.0, 12.0, size), pt(22.0, 12.0, size), st)
+            c.line(pt(5.45, 5.11, size), pt(2.0, 12.0, size), st)
+            c.line(pt(2.0, 12.0, size), pt(2.0, 18.0, size), st)
+            c.arc(pt(4.0, 18.0, size), 2.0 * s, 0.5 * PI, PI, st)
+            c.line(pt(4.0, 20.0, size), pt(20.0, 20.0, size), st)
+            c.arc(pt(20.0, 18.0, size), 2.0 * s, 0.0, 0.5 * PI, st)
+            c.line(pt(22.0, 18.0, size), pt(22.0, 12.0, size), st)
+            c.line(pt(22.0, 12.0, size), pt(18.55, 5.11, size), st)
+            c.line(pt(7.24, 4.0, size), pt(16.76, 4.0, size), st)
+        }
+        LucideIcon.Loader => {
+            c.line(pt(12.0, 2.0, size), pt(12.0, 6.0, size), st)
+            c.line(pt(12.0, 18.0, size), pt(12.0, 22.0, size), st)
+            c.line(pt(4.93, 4.93, size), pt(7.76, 7.76, size), st)
+            c.line(pt(16.24, 16.24, size), pt(19.07, 19.07, size), st)
+            c.line(pt(2.0, 12.0, size), pt(6.0, 12.0, size), st)
+            c.line(pt(18.0, 12.0, size), pt(22.0, 12.0, size), st)
+            c.line(pt(4.93, 19.07, size), pt(7.76, 16.24, size), st)
+            c.line(pt(16.24, 7.76, size), pt(19.07, 4.93, size), st)
         }
         LucideIcon.Menu => {
             c.line(pt(4.0, 6.0, size), pt(20.0, 6.0, size), st)
