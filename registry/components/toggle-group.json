@@ -1,0 +1,13 @@
+{
+  "name": "toggle-group",
+  "title": "Toggle Group",
+  "description": "Single or multiple selection row of toggle buttons.",
+  "dependencies": [
+    "toggle"
+  ],
+  "files": [
+    "src/components/toggle_group/toggle_group.blood",
+    "src/components/toggle_group/styles.blood",
+    "src/primitives/toggle_group/state.blood"
+  ]
+}

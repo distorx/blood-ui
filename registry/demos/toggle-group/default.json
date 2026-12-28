@@ -1,0 +1,14 @@
+{
+  "name": "toggle-group-default",
+  "title": "Toggle Group Default",
+  "description": "Default interactive example for Toggle Group.",
+  "dependencies": [
+    "toggle-group",
+    "button",
+    "card"
+  ],
+  "files": [
+    "src/demo/toggle_group/default.blood",
+    "src/demo/helpers.blood"
+  ]
+}
