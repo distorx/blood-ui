@@ -1,0 +1,13 @@
+{
+  "name": "input-otp",
+  "title": "Input OTP",
+  "description": "Segmented verification code input display.",
+  "dependencies": [
+    "input"
+  ],
+  "files": [
+    "src/components/input_otp/input_otp.blood",
+    "src/components/input_otp/styles.blood",
+    "src/primitives/input_otp/state.blood"
+  ]
+}

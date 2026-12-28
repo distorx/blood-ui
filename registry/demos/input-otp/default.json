@@ -1,0 +1,14 @@
+{
+  "name": "input-otp-default",
+  "title": "Input OTP Default",
+  "description": "Default interactive example for Input OTP.",
+  "dependencies": [
+    "input-otp",
+    "button",
+    "card"
+  ],
+  "files": [
+    "src/demo/input_otp/default.blood",
+    "src/demo/helpers.blood"
+  ]
+}
