@@ -1,0 +1,13 @@
+{
+  "name": "context-menu",
+  "title": "Context Menu",
+  "description": "Context action region sharing the menu primitive.",
+  "dependencies": [
+    "dropdown-menu"
+  ],
+  "files": [
+    "src/components/context_menu/context_menu.blood",
+    "src/components/context_menu/styles.blood",
+    "src/primitives/menu/state.blood"
+  ]
+}

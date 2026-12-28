@@ -1,0 +1,14 @@
+{
+  "name": "context-menu-default",
+  "title": "Context Menu Default",
+  "description": "Default interactive example for Context Menu.",
+  "dependencies": [
+    "context-menu",
+    "button",
+    "card"
+  ],
+  "files": [
+    "src/demo/context_menu/default.blood",
+    "src/demo/helpers.blood"
+  ]
+}
