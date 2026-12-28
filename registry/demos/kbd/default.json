@@ -1,0 +1,14 @@
+{
+  "name": "kbd-default",
+  "title": "Kbd Default",
+  "description": "Default interactive example for Kbd.",
+  "dependencies": [
+    "kbd",
+    "button",
+    "card"
+  ],
+  "files": [
+    "src/demo/kbd/default.blood",
+    "src/demo/helpers.blood"
+  ]
+}

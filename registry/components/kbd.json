@@ -1,0 +1,10 @@
+{
+  "name": "kbd",
+  "title": "Kbd",
+  "description": "Monospace keyboard keycap and shortcut badges.",
+  "dependencies": [],
+  "files": [
+    "src/components/kbd/kbd.blood",
+    "src/components/kbd/styles.blood"
+  ]
+}

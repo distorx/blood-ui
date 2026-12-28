@@ -1,0 +1,14 @@
+{
+  "title": "Kbd",
+  "description": "Monospace keyboard keycap and shortcut badges.",
+  "files": [
+    {
+      "name": "src/components/kbd/kbd.blood",
+      "content": "/// shadcn/ui-style Kbd badge for displaying keyboard keys and shortcuts.\nnamespace blood_ui.components.kbd\n\n/// Emits a compact monospace keycap badge.\npub fn kbd<Msg>(\n    mut v: ui.View<Msg>,\n    key: str,\n    label: str,\n    theme: blood_ui.styles.theme.Theme,\n) {\n    v.row(key, ui.Box { w: .Hug, h: .Hug, align: .Center, style: v.style(chip_style(theme)) }, |mut v| {\n        v.text(\"label\", label, v.style(label_style(theme)))\n    })\n}\n\n/// Emits a pair of keycaps separated by a subtle `+` sign (e.g. `Ctrl` + `K`).\npub fn kbd_combo<Msg>(\n    mut v: ui.View<Msg>,\n    key: str,\n    first: str,\n    second: str,\n    theme: blood_ui.styles.theme.Theme,\n) {\n    let sep_st = v.style(label_style(theme))\n    v.row(key, ui.Box { w: .Hug, h: .Hug, align: .Center, gap: 4.0 }, |mut v| {\n        kbd(mut v, \"k1\", first, theme)\n        v.text(\"plus\", \"+\", sep_st)\n        kbd(mut v, \"k2\", second, theme)\n    })\n}\n"
+    },
+    {
+      "name": "src/components/kbd/styles.blood",
+      "content": "/// Styling tokens for Kbd keyboard shortcut badges.\nnamespace blood_ui.components.kbd\n\npub const PAD_X: f32 = 6.0\npub const PAD_Y: f32 = 2.0\npub const FONT_PT: f32 = 11.5\n\npriv fn chip_style(theme: blood_ui.styles.theme.Theme) -> ui.Style {\n    blood_ui.styles.box.surface(\n        theme.muted,\n        theme.border,\n        1.0,\n        blood_ui.styles.radius.SM,\n        .Rounded,\n        blood_ui.styles.spacing.pxy(PAD_X, PAD_Y),\n    )\n}\n\npriv fn label_style(theme: blood_ui.styles.theme.Theme) -> ui.Style {\n    ui.Style {\n        font: ui.Font.sized(FONT_PT, ui.FACE_MONO)\n        color: .Some(theme.muted_foreground)\n    }\n}\n"
+    }
+  ]
+}
