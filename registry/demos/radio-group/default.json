@@ -1,0 +1,14 @@
+{
+  "name": "radio-group-default",
+  "title": "Radio Group Default",
+  "description": "Default interactive example for Radio Group.",
+  "dependencies": [
+    "radio-group",
+    "button",
+    "card"
+  ],
+  "files": [
+    "src/demo/radio_group/default.blood",
+    "src/demo/helpers.blood"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "radio-group",
+  "title": "Radio Group",
+  "description": "Single-select radio option rows.",
+  "dependencies": [],
+  "files": [
+    "src/components/radio_group/radio_group.blood",
+    "src/components/radio_group/styles.blood",
+    "src/primitives/radio_group/state.blood"
+  ]
+}
