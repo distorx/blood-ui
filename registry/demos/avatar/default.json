@@ -1,0 +1,14 @@
+{
+  "name": "avatar-default",
+  "title": "Avatar Default",
+  "description": "Default interactive example for Avatar.",
+  "dependencies": [
+    "avatar",
+    "button",
+    "card"
+  ],
+  "files": [
+    "src/demo/avatar/default.blood",
+    "src/demo/helpers.blood"
+  ]
+}
