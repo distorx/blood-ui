@@ -1,0 +1,14 @@
+{
+  "name": "calendar-default",
+  "title": "Calendar Default",
+  "description": "Default interactive example for Calendar.",
+  "dependencies": [
+    "calendar",
+    "button",
+    "card"
+  ],
+  "files": [
+    "src/demo/calendar/default.blood",
+    "src/demo/helpers.blood"
+  ]
+}

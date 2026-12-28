@@ -1,0 +1,14 @@
+{
+  "name": "calendar",
+  "title": "Calendar",
+  "description": "Monthly date grid with month switching controls.",
+  "dependencies": [
+    "button",
+    "icon"
+  ],
+  "files": [
+    "src/components/calendar/calendar.blood",
+    "src/components/calendar/styles.blood",
+    "src/primitives/calendar/state.blood"
+  ]
+}
