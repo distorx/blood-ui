@@ -1,0 +1,14 @@
+{
+  "name": "skeleton-default",
+  "title": "Skeleton Default",
+  "description": "Default interactive example for Skeleton.",
+  "dependencies": [
+    "skeleton",
+    "button",
+    "card"
+  ],
+  "files": [
+    "src/demo/skeleton/default.blood",
+    "src/demo/helpers.blood"
+  ]
+}

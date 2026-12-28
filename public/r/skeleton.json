@@ -1,0 +1,14 @@
+{
+  "title": "Skeleton",
+  "description": "Muted placeholder blocks for loading layouts.",
+  "files": [
+    {
+      "name": "src/components/skeleton/skeleton.blood",
+      "content": "/// shadcn/ui-style Skeleton loading placeholder shapes.\nnamespace blood_ui.components.skeleton\n\n/// Emits a rounded rectangular skeleton block.\npub fn skeleton<Msg>(\n    mut v: ui.View<Msg>,\n    key: str,\n    width: ui.Sizing,\n    height: f32,\n    radius: f32,\n    theme: blood_ui.styles.theme.Theme,\n) {\n    v.rect(key, ui.Box {\n        w: width\n        h: .Fixed { pt: height }\n        style: v.style(rounded_style(radius, theme))\n    })\n}\n\n/// Emits a circular skeleton placeholder (ideal for avatars).\npub fn skeleton_circle<Msg>(\n    mut v: ui.View<Msg>,\n    key: str,\n    diameter: f32,\n    theme: blood_ui.styles.theme.Theme,\n) {\n    v.rect(key, ui.Box {\n        w: .Fixed { pt: diameter }\n        h: .Fixed { pt: diameter }\n        style: v.style(circle_style(theme))\n    })\n}\n\n/// Emits a compact card-row skeleton composition (avatar + two text lines).\npub fn skeleton_profile<Msg>(\n    mut v: ui.View<Msg>,\n    key: str,\n    theme: blood_ui.styles.theme.Theme,\n) {\n    v.row(key, ui.Box { w: .Fill, h: .Hug, align: .Center, gap: 12.0 }, |mut v| {\n        skeleton_circle(mut v, \"avatar\", 40.0, theme)\n        v.col(\"lines\", ui.Box { w: .Fill, h: .Hug, gap: 8.0 }, |mut v| {\n            skeleton(mut v, \"l1\", .Fixed { pt: 180.0 }, 12.0, blood_ui.styles.radius.MD, theme)\n            skeleton(mut v, \"l2\", .Fixed { pt: 132.0 }, 12.0, blood_ui.styles.radius.MD, theme)\n        })\n    })\n}\n"
+    },
+    {
+      "name": "src/components/skeleton/styles.blood",
+      "content": "/// Styling tokens for Skeleton loading placeholders.\nnamespace blood_ui.components.skeleton\n\npriv fn rounded_style(radius: f32, theme: blood_ui.styles.theme.Theme) -> ui.Style {\n    ui.Style {\n        bg: .Some(theme.muted)\n        radius\n        corners: .Rounded\n    }\n}\n\npriv fn circle_style(theme: blood_ui.styles.theme.Theme) -> ui.Style {\n    ui.Style {\n        bg: .Some(theme.muted)\n        radius: blood_ui.styles.radius.FULL\n        corners: .Circle\n    }\n}\n"
+    }
+  ]
+}

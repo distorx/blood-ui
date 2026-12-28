@@ -1,0 +1,10 @@
+{
+  "name": "skeleton",
+  "title": "Skeleton",
+  "description": "Muted placeholder blocks for loading layouts.",
+  "dependencies": [],
+  "files": [
+    "src/components/skeleton/skeleton.blood",
+    "src/components/skeleton/styles.blood"
+  ]
+}
