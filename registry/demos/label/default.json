@@ -1,0 +1,14 @@
+{
+  "name": "label-default",
+  "title": "Label Default",
+  "description": "Default interactive example for Label.",
+  "dependencies": [
+    "label",
+    "button",
+    "card"
+  ],
+  "files": [
+    "src/demo/label/default.blood",
+    "src/demo/helpers.blood"
+  ]
+}

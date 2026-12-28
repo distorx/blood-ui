@@ -1,0 +1,10 @@
+{
+  "name": "label",
+  "title": "Label",
+  "description": "Form field label with required and hint variants.",
+  "dependencies": [],
+  "files": [
+    "src/components/label/label.blood",
+    "src/components/label/styles.blood"
+  ]
+}
