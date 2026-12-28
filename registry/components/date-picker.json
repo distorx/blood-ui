@@ -1,0 +1,14 @@
+{
+  "name": "date-picker",
+  "title": "Date Picker",
+  "description": "Date trigger button paired with an expandable calendar.",
+  "dependencies": [
+    "calendar",
+    "button",
+    "icon"
+  ],
+  "files": [
+    "src/components/date_picker/date_picker.blood",
+    "src/components/date_picker/styles.blood"
+  ]
+}

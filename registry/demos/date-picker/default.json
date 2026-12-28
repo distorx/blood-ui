@@ -1,0 +1,14 @@
+{
+  "name": "date-picker-default",
+  "title": "Date Picker Default",
+  "description": "Default interactive example for Date Picker.",
+  "dependencies": [
+    "date-picker",
+    "button",
+    "card"
+  ],
+  "files": [
+    "src/demo/date_picker/default.blood",
+    "src/demo/helpers.blood"
+  ]
+}
