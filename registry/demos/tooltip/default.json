@@ -1,0 +1,14 @@
+{
+  "name": "tooltip-default",
+  "title": "Tooltip Default",
+  "description": "Default interactive example for Tooltip.",
+  "dependencies": [
+    "tooltip",
+    "button",
+    "card"
+  ],
+  "files": [
+    "src/demo/tooltip/default.blood",
+    "src/demo/helpers.blood"
+  ]
+}

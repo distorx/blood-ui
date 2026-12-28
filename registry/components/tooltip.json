@@ -1,0 +1,11 @@
+{
+  "name": "tooltip",
+  "title": "Tooltip",
+  "description": "Compact inverted hint bubble shown on hover.",
+  "dependencies": [],
+  "files": [
+    "src/components/tooltip/tooltip.blood",
+    "src/components/tooltip/styles.blood",
+    "src/primitives/tooltip/state.blood"
+  ]
+}
