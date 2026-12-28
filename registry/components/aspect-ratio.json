@@ -1,0 +1,10 @@
+{
+  "name": "aspect-ratio",
+  "title": "Aspect Ratio",
+  "description": "Clipped media frame locked to a width/height ratio.",
+  "dependencies": [],
+  "files": [
+    "src/components/aspect_ratio/aspect_ratio.blood",
+    "src/components/aspect_ratio/styles.blood"
+  ]
+}

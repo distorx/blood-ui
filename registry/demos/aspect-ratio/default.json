@@ -1,0 +1,14 @@
+{
+  "name": "aspect-ratio-default",
+  "title": "Aspect Ratio Default",
+  "description": "Default interactive example for Aspect Ratio.",
+  "dependencies": [
+    "aspect-ratio",
+    "button",
+    "card"
+  ],
+  "files": [
+    "src/demo/aspect_ratio/default.blood",
+    "src/demo/helpers.blood"
+  ]
+}

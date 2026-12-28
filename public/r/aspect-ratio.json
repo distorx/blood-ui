@@ -1,0 +1,14 @@
+{
+  "title": "Aspect Ratio",
+  "description": "Clipped media frame locked to a width/height ratio.",
+  "files": [
+    {
+      "name": "src/components/aspect_ratio/aspect_ratio.blood",
+      "content": "/// shadcn/ui-style AspectRatio container.\nnamespace blood_ui.components.aspect_ratio\n\n/// Emits a fixed-width clipped container whose height matches `width / ratio`.\npub fn aspect_ratio<Msg>(\n    mut v: ui.View<Msg>,\n    key: str,\n    width: f32,\n    ratio: f32,\n    theme: blood_ui.styles.theme.Theme,\n    body: |mut ui.View<Msg>| -> (),\n) {\n    let h = height_for(width, ratio)\n    let st = v.style(ui.Style {\n        clip_children: true\n        ..blood_ui.styles.box.surface(\n            theme.muted,\n            theme.border,\n            1.0,\n            blood_ui.styles.radius.LG,\n            .Rounded,\n            ui.Insets.zero(),\n        )\n    })\n    v.col(key, ui.Box { w: .Fixed { pt: width }, h: .Fixed { pt: h }, align: .Center, justify: .Center, style: st }, |mut v| {\n        body(mut v)\n    })\n}\n"
+    },
+    {
+      "name": "src/components/aspect_ratio/styles.blood",
+      "content": "/// Styling tokens for AspectRatio.\nnamespace blood_ui.components.aspect_ratio\n\n/// Computes proportional height from `width` and `ratio` (width / height).\npub fn height_for(width: f32, ratio: f32) -> f32 {\n    if ratio <= 0.0 { return width }\n    (width / ratio).max(0.0)\n}\n"
+    }
+  ]
+}
