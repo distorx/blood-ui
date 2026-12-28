@@ -1,0 +1,14 @@
+{
+  "name": "dropdown-menu-default",
+  "title": "Dropdown Menu Default",
+  "description": "Default interactive example for Dropdown Menu.",
+  "dependencies": [
+    "dropdown-menu",
+    "button",
+    "card"
+  ],
+  "files": [
+    "src/demo/dropdown_menu/default.blood",
+    "src/demo/helpers.blood"
+  ]
+}

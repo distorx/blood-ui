@@ -1,0 +1,13 @@
+{
+  "name": "dropdown-menu",
+  "title": "Dropdown Menu",
+  "description": "Action menu with labels, separators, and shortcuts.",
+  "dependencies": [
+    "divider"
+  ],
+  "files": [
+    "src/components/dropdown_menu/dropdown_menu.blood",
+    "src/components/dropdown_menu/styles.blood",
+    "src/primitives/menu/state.blood"
+  ]
+}
