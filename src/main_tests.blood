@@ -316,6 +316,7 @@ test "docs and every component doc page render headlessly and navigate" {
 
     // Compact /docs renders cleanly without inline compact nav, and topbar button opens sidebar sheet
     let narrow = ui.Scene.open<blood_ui.main.Msg>(180, 390.0, 2200.0)
+    narrow.prefer(.Instant)
     let _ = blood_ui.main.on(mut app, .Navigate(.Docs), ui.Cmds.new<blood_ui.main.Msg>())
     let _ = narrow.step_with(app, mut sh, text, blood_ui.main.draw)
     assert sh.core.fb.quads.len() > 0u64
@@ -332,7 +333,7 @@ test "docs and every component doc page render headlessly and navigate" {
     assert app.sidebar_open
     let _ = narrow.step_with(app, mut sh, text, blood_ui.main.draw)
 
-    let sheet_link_id = ui.key("app_root").child("sidebar_sheet").child("pos").child("panel").child("content").child("panel_stack").child("body").child("sheet_sidebar_scroll").child("sidebar").child("link_sheet")
+    let sheet_link_id = ui.key("app_root").child("sidebar_sheet").child("pos").child("clip").child("panel").child("content").child("panel_stack").child("body").child("sheet_sidebar_scroll").child("sidebar").child("link_sheet")
     let .Some(sheet_link) = narrow.a11y.node(sheet_link_id) else { assert false; return }
     assert sheet_link.role is .Button
     narrow.input_with(mut app, .Activate { id: sheet_link_id }, blood_ui.main.draw, blood_ui.main.on)

@@ -49,11 +49,56 @@ pub struct State {
     pub default_dialog: blood_ui.primitives.dialog.DialogState = blood_ui.primitives.dialog.DialogState {}
     pub destructive_dialog: blood_ui.primitives.dialog.DialogState = blood_ui.primitives.dialog.DialogState { dismiss_on_outside: false }
     pub sheet_demo_side: Option<blood_ui.components.sheet.SheetSide> = .None
+    pub sheet_last_side: blood_ui.components.sheet.SheetSide = .Right
+    pub alert_dialog_open: bool = false
+    pub drawer_open: bool = false
+    pub checkbox_checked: bool = true
+    pub checkbox_indet: blood_ui.components.checkbox.CheckedState = .Indeterminate
+    pub combobox_open: bool = false
+    pub combobox_selected: u64 = 0u64
+    pub combobox_query: str = ""
+    pub context_menu_open: bool = false
+    pub dropdown_menu_open: bool = false
+    pub popover_open: bool = false
+    pub date_picker_open: bool = false
+    pub tooltip_slot: u8 = 0u8
+    pub hover_card_open: bool = false
+    pub overlay_anchor: ui.Rect = ui.Rect { x: 0.0, y: 0.0, w: 0.0, h: 0.0 }
+    pub calendar_state: blood_ui.primitives.calendar.CalendarState = blood_ui.primitives.calendar.CalendarState {}
+    pub input_value: str = ""
+    pub textarea_value: str = ""
+    pub otp_code: str = "42"
+    pub otp_focused: bool = false
+    pub page_index: u64 = 1u64
+    pub radio_state: blood_ui.primitives.radio_group.RadioGroupState = blood_ui.primitives.radio_group.RadioGroupState { selected: 0u64, count: 3u64 }
+    pub select_state: blood_ui.primitives.select.SelectState = blood_ui.primitives.select.SelectState { open: false, selected: 0u64, count: 3u64 }
+    pub slider_state: blood_ui.primitives.slider.SliderState = blood_ui.primitives.slider.SliderState { value: 60i64, min: 0i64, max: 100i64, step: 10i64 }
+    pub tabs_state: blood_ui.primitives.tabs.TabsState = blood_ui.primitives.tabs.TabsState { active: 0u64, count: 3u64 }
+    pub toggle_pressed: bool = true
+    pub toggle_group_state: blood_ui.primitives.toggle_group.ToggleGroupState = blood_ui.primitives.toggle_group.ToggleGroupState { mask: 1u64, count: 3u64, mode: .Multiple }
     pub copy_target: Option<blood_ui.pages.routes.CopyTarget> = .None
     pub copy_seq: u64 = 0u64
     pub pending_link: Option<ExternalLink> = .None
     pub link_seq: u64 = 0u64
     pub toast: Option<ToastKind> = .None
+    pub toast_seq: u64 = 0u64
+}
+
+/// Plain `Copy + Eq + Show` rect wrapper so `Msg` keeps `@derive(Eq, Show)`.
+@derive(Eq, Show, Copy)
+pub struct AnchorRect {
+    pub x: f32 = 0.0
+    pub y: f32 = 0.0
+    pub w: f32 = 0.0
+    pub h: f32 = 0.0
+}
+
+pub fn AnchorRect.from_rect(r: ui.Rect) -> AnchorRect {
+    AnchorRect { x: r.x, y: r.y, w: r.w, h: r.h }
+}
+
+pub fn AnchorRect.to_rect(a: AnchorRect) -> ui.Rect {
+    ui.Rect { x: a.x, y: a.y, w: a.w, h: a.h }
 }
 
 /// Every interaction in the preview.
@@ -70,6 +115,7 @@ pub enum Msg {
     CopyDemoPrompt(blood_ui.pages.routes.DocDemo)
     ShowToast(ToastKind)
     DismissToast
+    DismissToastSeq(u64)
     ButtonClick(u64)
     ToggleEmailDigest
     ToggleCrashReports
@@ -79,10 +125,54 @@ pub enum Msg {
     SetDefaultDialog(bool)
     SetDestructiveDialog(bool)
     SetSheetDemo(Option<blood_ui.components.sheet.SheetSide>)
+    SetAlertDialogOpen(bool)
+    SetDrawerOpen(bool)
+    ToggleCheckbox
+    ToggleCheckboxIndet
+    SetOverlayAnchor(AnchorRect)
+    ShowTooltip(u8, AnchorRect)
+    HideTooltip
+    ShowHoverCard(AnchorRect)
+    HideHoverCard
+    ToggleCombobox
+    ToggleComboboxAt(AnchorRect)
+    SetComboboxOpen(bool)
+    ComboboxQuery(str)
+    SelectComboboxItem(u64)
+    ToggleContextMenu
+    ToggleContextMenuAt(AnchorRect)
+    SetContextMenuOpen(bool)
+    ToggleDropdownMenu
+    ToggleDropdownMenuAt(AnchorRect)
+    SetDropdownMenuOpen(bool)
+    TogglePopover
+    TogglePopoverAt(AnchorRect)
+    SetPopoverOpen(bool)
+    ToggleDatePicker
+    ToggleDatePickerAt(AnchorRect)
+    SetDatePickerOpen(bool)
+    CalendarPrevMonth
+    CalendarNextMonth
+    CalendarSelectDay(u64)
+    InputValue(str)
+    TextareaValue(str)
+    OtpChange(str)
+    SetPage(u64)
+    SelectRadio(u64)
+    ToggleSelect
+    ToggleSelectAt(AnchorRect)
+    SetSelectOpen(bool)
+    ChooseSelect(u64)
+    SliderDec
+    SliderInc
+    SliderSet(i64)
+    SelectTab(u64)
+    ToggleButton
+    ToggleGroupItem(u64)
     Reset
 }
 
-/// Pure state transition: no effects are emitted, so the returned `Cmds` is always empty.
+/// State transition returning queued `Cmds` (such as 5s toast auto-dismiss timers).
 pub fn on(mut s: State, move msg: Msg, move cmds: ui.Cmds<Msg>) -> ui.Cmds<Msg> {
     match msg {
         Msg.ToggleTheme => s.mode = s.mode.toggled()
@@ -91,6 +181,18 @@ pub fn on(mut s: State, move msg: Msg, move cmds: ui.Cmds<Msg>) -> ui.Cmds<Msg> 
             s.copy_target = .None
             s.sidebar_open = false
             s.sheet_demo_side = .None
+            s.alert_dialog_open = false
+            s.drawer_open = false
+            s.combobox_open = false
+            s.context_menu_open = false
+            s.dropdown_menu_open = false
+            s.popover_open = false
+            s.date_picker_open = false
+            s.select_state.open = false
+            s.tooltip_slot = 0u8
+            s.hover_card_open = false
+            s.otp_focused = false
+            s.overlay_anchor = ui.Rect.zero()
         }
         Msg.OpenLink(link) => {
             s.pending_link = .Some(link)
@@ -108,20 +210,43 @@ pub fn on(mut s: State, move msg: Msg, move cmds: ui.Cmds<Msg>) -> ui.Cmds<Msg> 
             s.search_open = false
             s.sidebar_open = false
             s.sheet_demo_side = .None
+            s.alert_dialog_open = false
+            s.drawer_open = false
+            s.combobox_open = false
+            s.context_menu_open = false
+            s.dropdown_menu_open = false
+            s.popover_open = false
+            s.date_picker_open = false
+            s.select_state.open = false
+            s.tooltip_slot = 0u8
+            s.hover_card_open = false
+            s.otp_focused = false
+            s.overlay_anchor = ui.Rect.zero()
             s.component_search = ""
         }
         Msg.CopyPrompt(c) => {
             s.copy_target = .Some(.Component(c))
             s.copy_seq += 1u64
+            s.toast_seq += 1u64
             s.toast = .Some(.AgentCopied)
+            ui.Cmds.after(mut cmds, std.time.Duration { ns: blood_ui.components.toast.AUTO_DISMISS_NS }, Msg.DismissToastSeq(s.toast_seq))
         }
         Msg.CopyDemoPrompt(d) => {
             s.copy_target = .Some(.Demo(d))
             s.copy_seq += 1u64
+            s.toast_seq += 1u64
             s.toast = .Some(.AgentCopied)
+            ui.Cmds.after(mut cmds, std.time.Duration { ns: blood_ui.components.toast.AUTO_DISMISS_NS }, Msg.DismissToastSeq(s.toast_seq))
         }
-        Msg.ShowToast(kind) => s.toast = .Some(kind)
+        Msg.ShowToast(kind) => {
+            s.toast_seq += 1u64
+            s.toast = .Some(kind)
+            ui.Cmds.after(mut cmds, std.time.Duration { ns: blood_ui.components.toast.AUTO_DISMISS_NS }, Msg.DismissToastSeq(s.toast_seq))
+        }
         Msg.DismissToast => s.toast = .None
+        Msg.DismissToastSeq(seq) => {
+            if s.toast_seq == seq { s.toast = .None }
+        }
         Msg.ButtonClick(index) => {
             s.clicks += 1u64
             s.last_click = index
@@ -141,7 +266,88 @@ pub fn on(mut s: State, move msg: Msg, move cmds: ui.Cmds<Msg>) -> ui.Cmds<Msg> 
         Msg.SetDestructiveDialog(open) => {
             let _ = blood_ui.primitives.dialog.set_open(mut s.destructive_dialog, open)
         }
-        Msg.SetSheetDemo(side) => s.sheet_demo_side = side
+        Msg.SetSheetDemo(side) => {
+            match side {
+                .Some(edge) => s.sheet_last_side = edge
+                .None => {}
+            }
+            s.sheet_demo_side = side
+        }
+        Msg.SetAlertDialogOpen(open) => s.alert_dialog_open = open
+        Msg.SetDrawerOpen(open) => s.drawer_open = open
+        Msg.ToggleCheckbox => s.checkbox_checked = !s.checkbox_checked
+        Msg.ToggleCheckboxIndet => s.checkbox_indet = blood_ui.components.checkbox.cycle_state(s.checkbox_indet)
+        Msg.SetOverlayAnchor(r) => s.overlay_anchor = r.to_rect()
+        Msg.ShowTooltip(slot, r) => {
+            s.tooltip_slot = slot
+            s.overlay_anchor = r.to_rect()
+        }
+        Msg.HideTooltip => s.tooltip_slot = 0u8
+        Msg.ShowHoverCard(r) => {
+            s.hover_card_open = true
+            s.overlay_anchor = r.to_rect()
+        }
+        Msg.HideHoverCard => s.hover_card_open = false
+        Msg.ToggleCombobox => s.combobox_open = !s.combobox_open
+        Msg.ToggleComboboxAt(r) => {
+            s.overlay_anchor = r.to_rect()
+            s.combobox_open = !s.combobox_open
+        }
+        Msg.SetComboboxOpen(open) => {
+            s.combobox_open = open
+            if !open { s.combobox_query = "" }
+        }
+        Msg.ComboboxQuery(q) => s.combobox_query = move q
+        Msg.SelectComboboxItem(ix) => {
+            s.combobox_selected = ix
+            s.combobox_open = false
+            s.combobox_query = ""
+        }
+        Msg.ToggleContextMenu => s.context_menu_open = !s.context_menu_open
+        Msg.ToggleContextMenuAt(r) => {
+            s.overlay_anchor = r.to_rect()
+            s.context_menu_open = true
+        }
+        Msg.SetContextMenuOpen(open) => s.context_menu_open = open
+        Msg.ToggleDropdownMenu => s.dropdown_menu_open = !s.dropdown_menu_open
+        Msg.ToggleDropdownMenuAt(r) => {
+            s.overlay_anchor = r.to_rect()
+            s.dropdown_menu_open = !s.dropdown_menu_open
+        }
+        Msg.SetDropdownMenuOpen(open) => s.dropdown_menu_open = open
+        Msg.TogglePopover => s.popover_open = !s.popover_open
+        Msg.TogglePopoverAt(r) => {
+            s.overlay_anchor = r.to_rect()
+            s.popover_open = !s.popover_open
+        }
+        Msg.SetPopoverOpen(open) => s.popover_open = open
+        Msg.ToggleDatePicker => s.date_picker_open = !s.date_picker_open
+        Msg.ToggleDatePickerAt(r) => {
+            s.overlay_anchor = r.to_rect()
+            s.date_picker_open = !s.date_picker_open
+        }
+        Msg.SetDatePickerOpen(open) => s.date_picker_open = open
+        Msg.CalendarPrevMonth => blood_ui.primitives.calendar.prev_month(mut s.calendar_state)
+        Msg.CalendarNextMonth => blood_ui.primitives.calendar.next_month(mut s.calendar_state)
+        Msg.CalendarSelectDay(day) => blood_ui.primitives.calendar.select_day(mut s.calendar_state, day)
+        Msg.InputValue(val) => s.input_value = move val
+        Msg.TextareaValue(val) => s.textarea_value = move val
+        Msg.OtpChange(code) => s.otp_code = blood_ui.primitives.input_otp.clamp_code(code, 6u64)
+        Msg.SetPage(p) => s.page_index = p
+        Msg.SelectRadio(ix) => { let _ = blood_ui.primitives.radio_group.select(mut s.radio_state, ix) }
+        Msg.ToggleSelect => { let _ = blood_ui.primitives.select.toggle(mut s.select_state) }
+        Msg.ToggleSelectAt(r) => {
+            s.overlay_anchor = r.to_rect()
+            let _ = blood_ui.primitives.select.toggle(mut s.select_state)
+        }
+        Msg.SetSelectOpen(open) => { let _ = blood_ui.primitives.select.set_open(mut s.select_state, open) }
+        Msg.ChooseSelect(ix) => { let _ = blood_ui.primitives.select.choose(mut s.select_state, ix) }
+        Msg.SliderDec => { let _ = blood_ui.primitives.slider.decrement(mut s.slider_state) }
+        Msg.SliderInc => { let _ = blood_ui.primitives.slider.increment(mut s.slider_state) }
+        Msg.SliderSet(val) => { let _ = blood_ui.primitives.slider.set_value(mut s.slider_state, val) }
+        Msg.SelectTab(ix) => { let _ = blood_ui.primitives.tabs.select(mut s.tabs_state, ix) }
+        Msg.ToggleButton => s.toggle_pressed = !s.toggle_pressed
+        Msg.ToggleGroupItem(ix) => { let _ = blood_ui.primitives.toggle_group.toggle(mut s.toggle_group_state, ix) }
         Msg.Reset => {
             s.clicks = 0u64
             s.last_click = 0u64
@@ -150,8 +356,35 @@ pub fn on(mut s: State, move msg: Msg, move cmds: ui.Cmds<Msg>) -> ui.Cmds<Msg> 
             s.telemetry = false
             s.copy_target = .None
             s.toast = .None
+            s.toast_seq += 1u64
             s.sidebar_open = false
             s.sheet_demo_side = .None
+            s.alert_dialog_open = false
+            s.drawer_open = false
+            s.checkbox_checked = true
+            s.checkbox_indet = .Indeterminate
+            s.combobox_open = false
+            s.combobox_selected = 0u64
+            s.combobox_query = ""
+            s.context_menu_open = false
+            s.dropdown_menu_open = false
+            s.popover_open = false
+            s.date_picker_open = false
+            s.tooltip_slot = 0u8
+            s.hover_card_open = false
+            s.overlay_anchor = ui.Rect.zero()
+            s.calendar_state = blood_ui.primitives.calendar.CalendarState {}
+            s.input_value = ""
+            s.textarea_value = ""
+            s.otp_code = "42"
+            s.otp_focused = false
+            s.page_index = 1u64
+            s.radio_state = blood_ui.primitives.radio_group.new(3u64, 0u64)
+            s.select_state = blood_ui.primitives.select.new(3u64, 0u64)
+            s.slider_state = blood_ui.primitives.slider.new(0i64, 100i64, 10i64, 60i64)
+            s.tabs_state = blood_ui.primitives.tabs.new(3u64, 0u64)
+            s.toggle_pressed = true
+            s.toggle_group_state = blood_ui.primitives.toggle_group.new(3u64, .Multiple, 1u64)
             s.faq_accordion = blood_ui.primitives.accordion.with_open(
                 blood_ui.primitives.accordion.single(3u64, true),
                 0u64,
@@ -395,6 +628,39 @@ pub fn draw(s: State, mut v: ui.View<Msg>) {
                         .Accordion => blood_ui.pages.docs.accordion_page(mut v, s.faq_accordion, s.multi_accordion, theme, compact, s.copy_target)
                         .Dialog => blood_ui.pages.docs.dialog_page(mut v, theme, compact, s.copy_target)
                         .Toast => blood_ui.pages.docs.toast_page(mut v, theme, compact, s.copy_target)
+                        .Alert => blood_ui.pages.docs.alert_page(mut v, theme, compact, s.copy_target)
+                        .AlertDialog => blood_ui.pages.docs.alert_dialog_page(mut v, theme, compact, s.copy_target)
+                        .AspectRatio => blood_ui.pages.docs.aspect_ratio_page(mut v, theme, compact, s.copy_target)
+                        .Avatar => blood_ui.pages.docs.avatar_page(mut v, theme, compact, s.copy_target)
+                        .Breadcrumb => blood_ui.pages.docs.breadcrumb_page(mut v, theme, compact, s.copy_target)
+                        .Calendar => blood_ui.pages.docs.calendar_page(mut v, s.calendar_state, theme, compact, s.copy_target)
+                        .Checkbox => blood_ui.pages.docs.checkbox_page(mut v, s.checkbox_checked, s.checkbox_indet, theme, compact, s.copy_target)
+                        .Combobox => blood_ui.pages.docs.combobox_page(mut v, s.combobox_open, s.combobox_selected, theme, compact, s.copy_target)
+                        .ContextMenu => blood_ui.pages.docs.context_menu_page(mut v, theme, compact, s.copy_target)
+                        .DatePicker => blood_ui.pages.docs.date_picker_page(mut v, s.date_picker_open, s.calendar_state, theme, compact, s.copy_target)
+                        .Drawer => blood_ui.pages.docs.drawer_page(mut v, theme, compact, s.copy_target)
+                        .DropdownMenu => blood_ui.pages.docs.dropdown_menu_page(mut v, s.dropdown_menu_open, theme, compact, s.copy_target)
+                        .Empty => blood_ui.pages.docs.empty_page(mut v, theme, compact, s.copy_target)
+                        .HoverCard => blood_ui.pages.docs.hover_card_page(mut v, s.hover_card_open, theme, compact, s.copy_target)
+                        .Input => blood_ui.pages.docs.input_page(mut v, s.input_value, theme, compact, s.copy_target)
+                        .InputOtp => blood_ui.pages.docs.input_otp_page(mut v, s.otp_code, s.otp_focused, theme, compact, s.copy_target)
+                        .Kbd => blood_ui.pages.docs.kbd_page(mut v, theme, compact, s.copy_target)
+                        .Label => blood_ui.pages.docs.label_page(mut v, theme, compact, s.copy_target)
+                        .Pagination => blood_ui.pages.docs.pagination_page(mut v, s.page_index, theme, compact, s.copy_target)
+                        .Popover => blood_ui.pages.docs.popover_page(mut v, s.popover_open, theme, compact, s.copy_target)
+                        .Progress => blood_ui.pages.docs.progress_page(mut v, theme, compact, s.copy_target)
+                        .RadioGroup => blood_ui.pages.docs.radio_group_page(mut v, s.radio_state, theme, compact, s.copy_target)
+                        .ScrollArea => blood_ui.pages.docs.scroll_area_page(mut v, theme, compact, s.copy_target)
+                        .Select => blood_ui.pages.docs.select_page(mut v, s.select_state, theme, compact, s.copy_target)
+                        .Skeleton => blood_ui.pages.docs.skeleton_page(mut v, theme, compact, s.copy_target)
+                        .Slider => blood_ui.pages.docs.slider_page(mut v, s.slider_state, theme, compact, s.copy_target)
+                        .Spinner => blood_ui.pages.docs.spinner_page(mut v, theme, compact, s.copy_target)
+                        .Table => blood_ui.pages.docs.table_page(mut v, theme, compact, s.copy_target)
+                        .Tabs => blood_ui.pages.docs.tabs_page(mut v, s.tabs_state, theme, compact, s.copy_target)
+                        .Textarea => blood_ui.pages.docs.textarea_page(mut v, s.textarea_value, theme, compact, s.copy_target)
+                        .Toggle => blood_ui.pages.docs.toggle_page(mut v, s.toggle_pressed, theme, compact, s.copy_target)
+                        .ToggleGroup => blood_ui.pages.docs.toggle_group_page(mut v, s.toggle_group_state, theme, compact, s.copy_target)
+                        .Tooltip => blood_ui.pages.docs.tooltip_page(mut v, s.tooltip_slot, theme, compact, s.copy_target)
                     }
                     v.spacer("gap_footer", .Fill, .Fill)
                     footer(mut v, s, theme, compact)
@@ -404,7 +670,17 @@ pub fn draw(s: State, mut v: ui.View<Msg>) {
     })
     blood_ui.demo.dialog.default_overlay(mut v, s.default_dialog, theme)
     blood_ui.demo.dialog.destructive_overlay(mut v, s.destructive_dialog, theme)
-    blood_ui.demo.sheet.demo_overlay(mut v, s.sheet_demo_side, theme)
+    blood_ui.demo.sheet.demo_overlay(mut v, s.sheet_demo_side, s.sheet_last_side, theme)
+    blood_ui.demo.alert_dialog.demo_overlay(mut v, s.alert_dialog_open, theme)
+    blood_ui.demo.drawer.demo_overlay(mut v, s.drawer_open, theme)
+    blood_ui.demo.combobox.demo_overlay(mut v, s.combobox_open, s.overlay_anchor, s.combobox_selected, s.combobox_query, theme)
+    blood_ui.demo.select.demo_overlay(mut v, s.select_state, s.overlay_anchor, theme)
+    blood_ui.demo.popover.demo_overlay(mut v, s.popover_open, s.overlay_anchor, theme)
+    blood_ui.demo.dropdown_menu.demo_overlay(mut v, s.dropdown_menu_open, s.overlay_anchor, theme)
+    blood_ui.demo.context_menu.demo_overlay(mut v, s.context_menu_open, s.overlay_anchor, theme)
+    blood_ui.demo.date_picker.demo_overlay(mut v, s.date_picker_open, s.overlay_anchor, s.calendar_state, theme)
+    blood_ui.demo.tooltip.demo_overlay(mut v, s.tooltip_slot, s.overlay_anchor, theme)
+    blood_ui.demo.hover_card.demo_overlay(mut v, s.hover_card_open, s.overlay_anchor, theme)
     blood_ui.pages.docs.sidebar_sheet(mut v, s.sidebar_open && compact, s.route, theme)
     blood_ui.pages.docs.search_dialog(mut v, s.search_open, s.component_search, theme)
     let toast_open = s.toast is .Some(_)
