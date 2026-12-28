@@ -1,0 +1,14 @@
+{
+  "name": "pagination-default",
+  "title": "Pagination Default",
+  "description": "Default interactive example for Pagination.",
+  "dependencies": [
+    "pagination",
+    "button",
+    "card"
+  ],
+  "files": [
+    "src/demo/pagination/default.blood",
+    "src/demo/helpers.blood"
+  ]
+}

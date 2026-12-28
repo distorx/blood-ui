@@ -1,0 +1,13 @@
+{
+  "name": "pagination",
+  "title": "Pagination",
+  "description": "Previous, next, and numbered page controls.",
+  "dependencies": [
+    "button",
+    "icon"
+  ],
+  "files": [
+    "src/components/pagination/pagination.blood",
+    "src/components/pagination/styles.blood"
+  ]
+}
