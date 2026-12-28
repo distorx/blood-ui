@@ -1,0 +1,14 @@
+{
+  "name": "checkbox-default",
+  "title": "Checkbox Default",
+  "description": "Default interactive example for Checkbox.",
+  "dependencies": [
+    "checkbox",
+    "button",
+    "card"
+  ],
+  "files": [
+    "src/demo/checkbox/default.blood",
+    "src/demo/helpers.blood"
+  ]
+}

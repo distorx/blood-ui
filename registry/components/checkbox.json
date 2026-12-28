@@ -1,0 +1,12 @@
+{
+  "name": "checkbox",
+  "title": "Checkbox",
+  "description": "Checkbox row with checked, unchecked, and indeterminate states.",
+  "dependencies": [
+    "icon"
+  ],
+  "files": [
+    "src/components/checkbox/checkbox.blood",
+    "src/components/checkbox/styles.blood"
+  ]
+}
