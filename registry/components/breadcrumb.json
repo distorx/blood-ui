@@ -1,0 +1,12 @@
+{
+  "name": "breadcrumb",
+  "title": "Breadcrumb",
+  "description": "Hierarchical navigation trail with separators.",
+  "dependencies": [
+    "icon"
+  ],
+  "files": [
+    "src/components/breadcrumb/breadcrumb.blood",
+    "src/components/breadcrumb/styles.blood"
+  ]
+}

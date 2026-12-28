@@ -1,0 +1,14 @@
+{
+  "name": "breadcrumb-default",
+  "title": "Breadcrumb Default",
+  "description": "Default interactive example for Breadcrumb.",
+  "dependencies": [
+    "breadcrumb",
+    "button",
+    "card"
+  ],
+  "files": [
+    "src/demo/breadcrumb/default.blood",
+    "src/demo/helpers.blood"
+  ]
+}
