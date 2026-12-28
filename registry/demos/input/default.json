@@ -1,0 +1,14 @@
+{
+  "name": "input-default",
+  "title": "Input Default",
+  "description": "Default interactive example for Input.",
+  "dependencies": [
+    "input",
+    "button",
+    "card"
+  ],
+  "files": [
+    "src/demo/input/default.blood",
+    "src/demo/helpers.blood"
+  ]
+}

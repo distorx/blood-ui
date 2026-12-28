@@ -1,0 +1,13 @@
+{
+  "name": "input",
+  "title": "Input",
+  "description": "Single-line text field with icon and validation states.",
+  "dependencies": [
+    "label",
+    "icon"
+  ],
+  "files": [
+    "src/components/input/input.blood",
+    "src/components/input/styles.blood"
+  ]
+}
