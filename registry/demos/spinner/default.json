@@ -1,0 +1,14 @@
+{
+  "name": "spinner-default",
+  "title": "Spinner Default",
+  "description": "Default interactive example for Spinner.",
+  "dependencies": [
+    "spinner",
+    "button",
+    "card"
+  ],
+  "files": [
+    "src/demo/spinner/default.blood",
+    "src/demo/helpers.blood"
+  ]
+}

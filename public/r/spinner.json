@@ -1,0 +1,14 @@
+{
+  "title": "Spinner",
+  "description": "Canvas-rendered ring loading indicator.",
+  "files": [
+    {
+      "name": "src/components/spinner/spinner.blood",
+      "content": "/// Canvas-rendered animated Spinner / loading indicator.\nnamespace blood_ui.components.spinner\n\npriv const PI: f32 = 3.14159265359\npriv const TAU: f32 = 6.28318530718\npriv const PERIOD_NS: u64 = 900_000_000u64\n\n/// Size preset for `spinner`.\n@derive(Eq, Show, Copy)\npub enum SpinnerSize {\n    Sm\n    Md\n    Lg\n}\n\n/// Computes rotation angle in radians from monotonic nanoseconds.\n@inline\npub fn angle_from_ns(now_ns: u64) -> f32 {\n    let phase = (now_ns % PERIOD_NS).to_f32() / PERIOD_NS.to_f32()\n    phase * TAU\n}\n\n/// Emits a smoothly spinning track-and-arc loading ring driven by `ui.Time`.\npub fn spinner<Msg>(\n    mut v: ui.View<Msg>,\n    key: str,\n    size: SpinnerSize,\n    theme: blood_ui.styles.theme.Theme,\n) {\n    let d = size_for(size)\n    let r = d * 0.40\n    let cx = d * 0.5\n    let cy = d * 0.5\n    let stroke_w = if d <= 16.0 { 2.0 } else { 2.4 }\n    let track = theme.border\n    let head = theme.primary\n    let rad_per_s = TAU / (PERIOD_NS.to_f32() / 1_000_000_000.0)\n    v.canvas(key, ui.Size { w: d, h: d }, |mut c, _t| {\n        let track_st = ui.canvas.StrokeStyle { width: stroke_w, ink: track, caps: ui.CAP_ROUND }\n        let head_st = ui.canvas.StrokeStyle {\n            width: stroke_w\n            ink: head\n            caps: ui.CAP_ROUND\n            drift: ui.canvas.Drift.Spin { rad_per_s }\n        }\n        let center = ui.canvas.Pt.new(cx, cy)\n        c.arc(center, r, 0.0, TAU, track_st)\n        c.arc(center, r, 0.0, 1.25 * PI * 0.55, head_st)\n    })\n}\n\n/// Emits a spinning ring paired with a muted status label.\npub fn spinner_labeled<Msg>(\n    mut v: ui.View<Msg>,\n    key: str,\n    label: str,\n    size: SpinnerSize,\n    theme: blood_ui.styles.theme.Theme,\n) {\n    let lbl_st = v.style(blood_ui.styles.box.text(blood_ui.styles.typography.regular(blood_ui.styles.typography.SM), theme.muted_foreground))\n    v.row(key, ui.Box { w: .Hug, h: .Hug, align: .Center, gap: 8.0 }, |mut v| {\n        spinner(mut v, \"ring\", size, theme)\n        v.text(\"label\", label, lbl_st)\n    })\n}\n"
+    },
+    {
+      "name": "src/components/spinner/styles.blood",
+      "content": "/// Styling tokens for Spinner.\nnamespace blood_ui.components.spinner\n\npub const SIZE_SM: f32 = 16.0\npub const SIZE_MD: f32 = 22.0\npub const SIZE_LG: f32 = 30.0\n\npriv fn size_for(size: SpinnerSize) -> f32 {\n    match size {\n        SpinnerSize.Sm => SIZE_SM\n        SpinnerSize.Md => SIZE_MD\n        SpinnerSize.Lg => SIZE_LG\n    }\n}\n"
+    }
+  ]
+}

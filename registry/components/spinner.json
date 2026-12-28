@@ -1,0 +1,10 @@
+{
+  "name": "spinner",
+  "title": "Spinner",
+  "description": "Canvas-rendered ring loading indicator.",
+  "dependencies": [],
+  "files": [
+    "src/components/spinner/spinner.blood",
+    "src/components/spinner/styles.blood"
+  ]
+}
