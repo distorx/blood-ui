@@ -1,0 +1,12 @@
+{
+  "name": "alert",
+  "title": "Alert",
+  "description": "Inline callout banner for status and notices.",
+  "dependencies": [
+    "icon"
+  ],
+  "files": [
+    "src/components/alert/alert.blood",
+    "src/components/alert/styles.blood"
+  ]
+}

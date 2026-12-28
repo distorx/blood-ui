@@ -1,0 +1,14 @@
+{
+  "name": "alert-default",
+  "title": "Alert Default",
+  "description": "Default interactive example for Alert.",
+  "dependencies": [
+    "alert",
+    "button",
+    "card"
+  ],
+  "files": [
+    "src/demo/alert/default.blood",
+    "src/demo/helpers.blood"
+  ]
+}
